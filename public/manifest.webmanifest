@@ -1,0 +1,24 @@
+{
+  "background_color": "#14533C",
+  "categories": ["education", "productivity"],
+  "description": "Simulasi CAT, 330 soal dalam 3 paket penuh, materi KepmenPANRB 674/2026, soal harian, dan analisis kelemahan SKD CPNS. Gratis, tanpa paywall, tanpa wajib akun.",
+  "display": "standalone",
+  "icons": [
+    { "purpose": "any", "sizes": "192x192", "src": "icon-192.png", "type": "image/png" },
+    { "purpose": "any", "sizes": "512x512", "src": "icon-512.png", "type": "image/png" },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": ".",
+  "lang": "id",
+  "name": "SKDPrep — Latihan & Diagnostik SKD CPNS 2026",
+  "orientation": "portrait-primary",
+  "scope": ".",
+  "short_name": "SKDPrep",
+  "start_url": ".",
+  "theme_color": "#14533C"
+}

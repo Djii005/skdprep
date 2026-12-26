@@ -1,0 +1,52 @@
+# Dependencies & build
+node_modules
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Cache & coverage
+.vite
+.cache
+coverage
+.eslintcache
+
+# Hosting & local tooling
+.vercel
+.netlify
+.wrangler
+supabase/.temp
+
+# Editor & OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local & temp
+*.local
+*.tmp
+*.bak
+
+# Markdown docs (keep README only)
+*.md
+!README.md
+

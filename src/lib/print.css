@@ -1,0 +1,84 @@
+/* Cetak pembahasan: di layar area cetak disembunyikan; saat print,
+   hanya .print-area yang terlihat (teknik visibility agar layout
+   Tailwind app tidak ikut tercetak). */
+.print-area {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    color: #1a1a18;
+    font-family:
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .print-area h1 {
+    font-size: 16pt;
+    margin: 0 0 2mm;
+  }
+
+  .print-area .print-meta {
+    color: #55554f;
+    font-size: 10pt;
+    margin-bottom: 6mm;
+    border-bottom: 1pt solid #cccccc;
+    padding-bottom: 3mm;
+  }
+
+  .print-area .print-item {
+    break-inside: avoid;
+    border-bottom: 0.5pt solid #dddddd;
+    padding: 3.5mm 0;
+  }
+
+  .print-area .print-q-head {
+    font-weight: 700;
+    font-size: 10pt;
+    margin-bottom: 1.5mm;
+  }
+
+  .print-area .print-question {
+    white-space: pre-line;
+    margin-bottom: 2mm;
+  }
+
+  .print-area ol {
+    margin: 0 0 2mm 6mm;
+    padding: 0;
+  }
+
+  .print-area .print-answer {
+    font-size: 10.5pt;
+  }
+
+  .print-area .print-explanation {
+    color: #33332f;
+    font-size: 10.5pt;
+    margin-top: 1.5mm;
+  }
+}
