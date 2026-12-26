@@ -7,7 +7,14 @@ import AuthModal from './components/AuthModal';
 import type { AuthMode } from './components/AuthModal';
 import TopBar from './components/TopBar';
 import Leaderboard from './components/Leaderboard';
-import { getSessionUser, onAuthChange, signIn, signOut, signUp } from './lib/supabaseClient';
+import {
+  getSessionUser,
+  onAuthChange,
+  signIn,
+  signInWithGoogle,
+  signOut,
+  signUp,
+} from './lib/supabaseClient';
 import { pullAttempts, pullBookmarks, pushAttempt, pushBookmarks } from './lib/sync';
 import { supabaseConfig } from './config/supabase';
 import { FORMASI_OPTIONS } from './data/official';
@@ -360,6 +367,12 @@ export default function App() {
     });
     setAuthError('');
     setAuthModalOpen(false);
+  };
+
+  const handleGoogleLogin = async () => {
+    setAuthError('');
+    const { error } = await signInWithGoogle();
+    if (error) setAuthError(error);
   };
 
   const handleLogout = () => {
@@ -894,6 +907,7 @@ export default function App() {
           setAuthError={setAuthError}
           onClose={() => setAuthModalOpen(false)}
           onSubmit={handleAuthSubmit}
+          onGoogleLogin={handleGoogleLogin}
           onGuestLogin={handleGuestLogin}
         />
       )}
