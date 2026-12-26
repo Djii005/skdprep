@@ -10,9 +10,11 @@ import {
   Menu,
   Moon,
   Pause,
+  Settings,
   Sun,
   Timer,
   Type,
+  User,
   X,
 } from 'lucide-react';
 import { FORMASI_OPTIONS } from '../data/official';
@@ -155,12 +157,16 @@ function Pomodoro({ c, darkMode }: { c: ThemeTokens; darkMode: boolean }) {
       onPointerLeave={() => {
         if (pressTimer.current !== null) window.clearTimeout(pressTimer.current);
       }}
-      className={`hidden min-h-10 items-center gap-1.5 rounded-md border px-2.5 py-2 font-mono text-xs font-semibold tabular-nums sm:inline-flex ${
+      className={`fixed right-5 bottom-5 z-40 inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 py-2 font-mono text-xs font-semibold tabular-nums shadow-lg transition-transform duration-200 hover:scale-105 motion-reduce:transform-none ${
         state.done
           ? darkMode
-            ? 'border-[#34D399] bg-[#34D399]/15 text-[#34D399]'
-            : 'border-[#14533C] bg-[#14533C]/10 text-[#14533C]'
-          : c.surfaceSub
+            ? 'border-[#34D399] bg-[#0B1F17] text-[#34D399]'
+            : 'border-[#14533C] bg-[#ECFDF5] text-[#14533C]'
+          : state.running
+            ? darkMode
+              ? 'border-[#34D399]/70 bg-[#1B1B19] text-[#EDEDE8]'
+              : 'border-[#14533C]/50 bg-white text-[#1A1A18]'
+            : `${c.surface} ${darkMode ? 'text-[#EDEDE8]' : 'text-[#1A1A18]'}`
       }`}
     >
       {state.done ? (
@@ -209,7 +215,7 @@ export default function TopBar({
   const navItems = NAV_ITEMS;
   const handleLogout = onLogout;
   const [reading, setReading] = useState<ReadingPrefs>(loadReadingPrefs);
-  const [readingOpen, setReadingOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     applyReadingPrefs(reading);
@@ -293,148 +299,202 @@ export default function TopBar({
           </nav>
 
           <div className="flex shrink-0 items-center justify-end gap-2">
-            <select
-              value={formasiId}
-              onChange={(e) => setFormasiId(e.target.value)}
-              aria-label="Pilih Formasi"
-              className={`max-w-[96px] xl:max-w-[112px] min-h-10 cursor-pointer truncate rounded-md border px-2.5 py-2 text-sm font-medium outline-none ${c.surfaceSub}`}
-            >
-              {FORMASI_OPTIONS.map((f) => (
-                <option key={f.id} value={f.id}>
-                  {f.label}
-                </option>
-              ))}
-            </select>
-
-            <Pomodoro c={c} darkMode={darkMode} />
-
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setReadingOpen((v) => !v)}
-                aria-label="Tampilan (tema, sepia, font serif)"
-                aria-expanded={readingOpen}
-                title="Tampilan"
-                className={`grid min-h-10 min-w-10 place-items-center rounded-md border p-2 transition-transform duration-200 hover:scale-105 motion-reduce:transform-none ${
-                  reading.sepia || reading.serif
+                onClick={() => setMenuOpen((v) => !v)}
+                aria-label={user ? `Menu profil ${user.name}` : 'Menu profil & pengaturan'}
+                aria-expanded={menuOpen}
+                title={user ? user.name : 'Profil & Pengaturan'}
+                className={`grid h-9 w-9 cursor-pointer place-items-center rounded-md border text-sm font-bold uppercase transition-transform duration-200 hover:scale-105 motion-reduce:transform-none ${
+                  user
                     ? darkMode
-                      ? 'border-[#34D399] bg-[#34D399]/15 text-[#34D399]'
-                      : 'border-[#14533C] bg-[#14533C]/10 text-[#14533C]'
+                      ? 'border-[#34D399]/40 bg-[#34D399] text-[#0B1F17]'
+                      : 'border-[#14533C]/20 bg-[#14533C] text-white'
                     : c.surfaceSub
                 }`}
               >
-                <BookOpen className="h-4 w-4" />
+                {user ? user.name.charAt(0) : <User className="h-4 w-4" />}
               </button>
-              {readingOpen && (
+              {menuOpen && (
                 <>
                   <button
                     type="button"
-                    aria-label="Tutup menu kenyamanan membaca"
+                    aria-label="Tutup menu profil"
                     className="fixed inset-0 z-40 cursor-default"
-                    onClick={() => setReadingOpen(false)}
+                    onClick={() => setMenuOpen(false)}
                   />
                   <div
-                    className={`absolute top-full right-0 z-50 mt-2 w-56 rounded-md border p-2 shadow-lg ${c.surface}`}
+                    className={`absolute top-full right-0 z-50 mt-2 w-64 rounded-md border p-2 shadow-lg ${c.surface}`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setDarkMode(!darkMode)}
-                      aria-pressed={darkMode}
-                      className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left text-sm font-medium ${
-                        darkMode ? 'hover:bg-[#262623]' : 'hover:bg-[#F1F1EE]'
-                      }`}
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        {darkMode ? (
-                          <Sun className="h-3.5 w-3.5" />
-                        ) : (
-                          <Moon className="h-3.5 w-3.5" />
-                        )}
-                        Mode gelap
-                      </span>
-                      {darkMode && <Check className="h-3.5 w-3.5" />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => toggleReading('sepia')}
-                      aria-pressed={reading.sepia}
-                      className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left text-sm font-medium ${
-                        darkMode ? 'hover:bg-[#262623]' : 'hover:bg-[#F1F1EE]'
-                      }`}
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <BookOpen className="h-3.5 w-3.5" /> Mode sepia
-                      </span>
-                      {reading.sepia && <Check className="h-3.5 w-3.5" />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => toggleReading('serif')}
-                      aria-pressed={reading.serif}
-                      className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left text-sm font-medium ${
-                        darkMode ? 'hover:bg-[#262623]' : 'hover:bg-[#F1F1EE]'
-                      }`}
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <Type className="h-3.5 w-3.5" /> Font serif
-                      </span>
-                      {reading.serif && <Check className="h-3.5 w-3.5" />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setReadingOpen(false);
-                        openOnboardingTour();
-                      }}
-                      className={`flex min-h-10 w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm font-medium ${
-                        darkMode ? 'hover:bg-[#262623]' : 'hover:bg-[#F1F1EE]'
-                      }`}
-                    >
-                      <Compass className="h-3.5 w-3.5" /> Putar ulang tur
-                    </button>
+                    {user ? (
+                      <div className={`mb-2 border-b px-2.5 pt-1 pb-2.5 ${c.border}`}>
+                        <div className="flex items-center gap-2.5">
+                          <div
+                            className={`grid h-8 w-8 shrink-0 place-items-center rounded-md text-xs font-bold uppercase ${
+                              darkMode ? 'bg-[#34D399] text-[#0B1F17]' : 'bg-[#14533C] text-white'
+                            }`}
+                          >
+                            {user.name.charAt(0)}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold">{user.name}</p>
+                            <p className={`truncate text-[11px] ${c.muted}`}>{user.email}</p>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className={`mb-2 border-b px-1.5 pt-1 pb-2.5 ${c.border}`}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMenuOpen(false);
+                            onOpenAuth();
+                          }}
+                          className={`inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition-colors ${c.primaryBtn}`}
+                        >
+                          <LogIn className="h-3.5 w-3.5" /> Masuk / Daftar
+                        </button>
+                      </div>
+                    )}
+
+                    <div className="space-y-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setMenuOpen(false)}
+                        className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-sm font-medium ${
+                          darkMode ? 'hover:bg-[#262623]' : 'hover:bg-[#F1F1EE]'
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <User className="h-3.5 w-3.5" /> Profil
+                        </span>
+                        <span className={`text-[10px] ${c.muted}`}>Segera</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setMenuOpen(false)}
+                        className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-sm font-medium ${
+                          darkMode ? 'hover:bg-[#262623]' : 'hover:bg-[#F1F1EE]'
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <Settings className="h-3.5 w-3.5" /> Pengaturan
+                        </span>
+                        <span className={`text-[10px] ${c.muted}`}>Segera</span>
+                      </button>
+                    </div>
+
+                    <div className={`my-2 border-t pt-2 ${c.border}`}>
+                      <label
+                        htmlFor="profile-formasi-select"
+                        className={`mb-1 block px-2.5 text-[11px] font-medium ${c.muted}`}
+                      >
+                        Kategori Formasi
+                      </label>
+                      <div className="px-1.5">
+                        <select
+                          id="profile-formasi-select"
+                          value={formasiId}
+                          onChange={(e) => setFormasiId(e.target.value)}
+                          aria-label="Pilih Formasi"
+                          className={`min-h-9 w-full cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-medium outline-none ${c.surfaceSub}`}
+                        >
+                          {FORMASI_OPTIONS.map((f) => (
+                            <option key={f.id} value={f.id}>
+                              {f.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className={`my-2 border-t pt-2 ${c.border}`}>
+                      <button
+                        type="button"
+                        onClick={() => setDarkMode(!darkMode)}
+                        aria-pressed={darkMode}
+                        className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-sm font-medium ${
+                          darkMode ? 'hover:bg-[#262623]' : 'hover:bg-[#F1F1EE]'
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          {darkMode ? (
+                            <Sun className="h-3.5 w-3.5" />
+                          ) : (
+                            <Moon className="h-3.5 w-3.5" />
+                          )}
+                          Mode gelap
+                        </span>
+                        {darkMode && <Check className="h-3.5 w-3.5" />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleReading('sepia')}
+                        aria-pressed={reading.sepia}
+                        className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-sm font-medium ${
+                          darkMode ? 'hover:bg-[#262623]' : 'hover:bg-[#F1F1EE]'
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <BookOpen className="h-3.5 w-3.5" /> Mode sepia
+                        </span>
+                        {reading.sepia && <Check className="h-3.5 w-3.5" />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleReading('serif')}
+                        aria-pressed={reading.serif}
+                        className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-sm font-medium ${
+                          darkMode ? 'hover:bg-[#262623]' : 'hover:bg-[#F1F1EE]'
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <Type className="h-3.5 w-3.5" /> Font serif
+                        </span>
+                        {reading.serif && <Check className="h-3.5 w-3.5" />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          openOnboardingTour();
+                        }}
+                        className={`flex min-h-9 w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-sm font-medium ${
+                          darkMode ? 'hover:bg-[#262623]' : 'hover:bg-[#F1F1EE]'
+                        }`}
+                      >
+                        <Compass className="h-3.5 w-3.5" /> Putar ulang tur
+                      </button>
+                    </div>
+
+                    {user && (
+                      <div className={`border-t pt-2 ${c.border}`}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMenuOpen(false);
+                            handleLogout();
+                          }}
+                          className={`flex min-h-9 w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-sm font-medium text-[#991B1B] dark:text-[#F87171] ${
+                            darkMode ? 'hover:bg-[#262623]' : 'hover:bg-[#F1F1EE]'
+                          }`}
+                        >
+                          <LogOut className="h-3.5 w-3.5" /> Keluar
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </>
               )}
             </div>
-
-            {user ? (
-              <div
-                className={`hidden items-center gap-2 rounded-md border py-1 pr-1.5 pl-2 sm:flex ${c.surfaceSub}`}
-              >
-                <div
-                  className={`flex h-5 w-5 items-center justify-center rounded-sm text-[10px] font-bold uppercase ${
-                    darkMode ? 'bg-[#34D399] text-[#0B1F17]' : 'bg-[#14533C] text-white'
-                  }`}
-                >
-                  {user.name.charAt(0)}
-                </div>
-                <span className="max-w-[96px] truncate text-xs font-medium">{user.name}</span>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  aria-label="Keluar"
-                  title="Keluar"
-                  className={`rounded p-0.5 hover:opacity-80 ${c.muted}`}
-                >
-                  <LogOut className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={onOpenAuth}
-                className={`hidden min-h-10 items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors sm:inline-flex ${c.primaryBtn}`}
-              >
-                <LogIn className="h-3.5 w-3.5" /> Masuk
-              </button>
-            )}
 
             <button
               type="button"
               onClick={() => setMobileNavOpen((v) => !v)}
               aria-label={mobileNavOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
               aria-expanded={mobileNavOpen}
-              className={`grid min-h-10 min-w-10 place-items-center rounded-md border p-2 lg:hidden ${c.surfaceSub}`}
+              className={`grid h-9 w-9 place-items-center rounded-md border p-2 lg:hidden ${c.surfaceSub}`}
             >
               {mobileNavOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -525,6 +585,7 @@ export default function TopBar({
           </div>
         )}
       </header>
+      <Pomodoro c={c} darkMode={darkMode} />
       <Onboarding c={c} darkMode={darkMode} />
     </>
   );
