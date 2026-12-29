@@ -12,6 +12,12 @@ import { PAKET2_TWK } from './paket2-twk';
 import { PAKET3_TIU } from './paket3-tiu';
 import { PAKET3_TKP } from './paket3-tkp';
 import { PAKET3_TWK } from './paket3-twk';
+import { PAKET4_TIU } from './paket4-tiu';
+import { PAKET4_TKP } from './paket4-tkp';
+import { PAKET4_TWK } from './paket4-twk';
+import { PAKET5_TIU } from './paket5-tiu';
+import { PAKET5_TKP } from './paket5-tkp';
+import { PAKET5_TWK } from './paket5-twk';
 
 const BASE_QUESTION_BANK: Question[] = [
   // --- TWK (8 Soal) ---
@@ -22,7 +28,7 @@ const BASE_QUESTION_BANK: Question[] = [
     question:
       'Di era keterbukaan informasi global, maraknya budaya populer asing membuat sebagian generasi muda mulai meninggalkan kesenian daerah. Wujud nasionalisme yang paling relevan bagi seorang ASN muda adalah...',
     options: [
-      'Menolak seluruh bentuk budaya dan teknologi yang berasal dari luar negeri.',
+      'Menolak seluruh bentuk budaya dan teknologi yang berasal dari luar negeri serta melarang masyarakat mengaksesnya dalam kehidupan sehari-hari.',
       'Mengemas dan mempromosikan budaya lokal melalui media digital secara kreatif tanpa menutup diri dari kemajuan global.',
       'Mewajibkan seluruh masyarakat hanya mengenakan pakaian adat setiap hari.',
       'Menganggap budaya daerah sendiri lebih unggul dibanding budaya bangsa lain.',
@@ -39,9 +45,9 @@ const BASE_QUESTION_BANK: Question[] = [
     question:
       'Setelah Anda menyelesaikan pemrosesan izin usaha seorang pengusaha secara tepat waktu sesuai SOP, ia mengirimkan parsel senilai Rp1.200.000 ke rumah Anda sebagai ucapan terima kasih. Sikap paling berintegritas adalah...',
     options: [
-      'Menerimanya karena diberikan setelah layanan selesai dan tidak memengaruhi keputusan.',
+      'Menerimanya karena diberikan setelah layanan selesai, tidak memengaruhi keputusan, dan dianggap sekadar tanda terima kasih pribadi dari pengusaha.',
       'Membagikannya kepada seluruh rekan kerja agar tidak dinikmati sendiri.',
-      'Menolak secara sopan dan menjelaskan kode etik ASN, atau jika terlanjur diterima, melaporkannya ke UPG paling lambat 10 hari kerja atau langsung ke KPK paling lambat 30 hari kerja.',
+      'Menolak secara sopan dan menjelaskan kode etik ASN; bila terlanjur diterima, melapor ke UPG paling lambat 10 hari kerja atau KPK paling lambat 30 hari kerja.',
       'Menyimpannya di gudang kantor tanpa mencatat atau melaporkannya.',
       'Mengembalikan sebagian nilainya agar pengusaha tidak merasa tersinggung.',
     ],
@@ -58,8 +64,8 @@ const BASE_QUESTION_BANK: Question[] = [
     options: [
       'Langsung memenangkan rekan dekatnya demi menjaga kualitas proyek.',
       'Memilih harga terendah saja meski kualitasnya diragukan.',
-      'Menyatakan benturan kepentingan karena rekan dekatnya mengikuti tender, tidak ikut menilai, dan memastikan evaluasi dilakukan secara objektif dan transparan oleh panitia lain sesuai dokumen tender.',
-      'Membatalkan tender secara diam-diam untuk melakukan penunjukan langsung.',
+      'Menyatakan benturan kepentingan, tidak ikut menilai, dan memastikan panitia lain mengevaluasi secara objektif dan transparan sesuai dokumen tender.',
+      'Membatalkan tender secara diam-diam lalu melakukan penunjukan langsung kepada peserta yang dianggap paling mudah diajak bekerja sama.',
       'Memberi bocoran spesifikasi baru kepada rekan dekatnya.',
     ],
     correct: 2,
@@ -74,8 +80,8 @@ const BASE_QUESTION_BANK: Question[] = [
       'Ancaman kedaulatan saat ini tidak hanya bersifat militer, tetapi juga disinformasi yang memecah persatuan. Wujud bela negara paling tepat bagi ASN analis data menghadapi disinformasi adalah...',
     options: [
       'Mengikuti latihan fisik militer setiap akhir pekan.',
-      'Mengabaikan isu keamanan siber karena merupakan tugas eksklusif TNI/Polri.',
-      'Memverifikasi informasi dari sumber resmi sebelum disebarkan, tidak meneruskan kabar yang belum jelas kebenarannya, dan membantu meluruskan hoaks dengan data yang benar.',
+      'Mengabaikan isu keamanan siber dan disinformasi karena keduanya merupakan tugas eksklusif TNI/Polri serta instansi keamanan lainnya.',
+      'Memverifikasi informasi dari sumber resmi, tidak meneruskan kabar yang belum jelas, dan membantu meluruskan hoaks dengan data yang benar.',
       'Mengunggah data internal kantor ke forum publik agar diawasi masyarakat.',
       'Menutup seluruh layanan daring dan kembali ke arsip manual.',
     ],
@@ -109,7 +115,7 @@ const BASE_QUESTION_BANK: Question[] = [
     options: [
       'Kedaulatan berada di tangan MPR dan dilaksanakan sepenuhnya oleh Presiden.',
       'Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.',
-      'Kedaulatan berada di tangan rakyat dan dilaksanakan sepenuhnya oleh MPR.',
+      'Kedaulatan berada di tangan rakyat dan dilaksanakan sepenuhnya oleh MPR melalui sidang umum.',
       'Kedaulatan berada di tangan DPR selaku wakil rakyat.',
       'Kedaulatan berada di tangan negara berdasarkan hukum mutlak.',
     ],
@@ -141,7 +147,7 @@ const BASE_QUESTION_BANK: Question[] = [
       'Bacalah kutipan: "Digitalisasi birokrasi bukan sekadar memindahkan berkas kertas ke layar komputer, melainkan menuntut perubahan pola pikir aparatur agar lebih terbuka terhadap kolaborasi data. Tanpa kesiapan SDM, investasi teknologi mahal tidak akan berdampak optimal." Ide pokok kutipan tersebut adalah...',
     options: [
       'Berkas kertas sudah harus dimusnahkan sepenuhnya.',
-      'Investasi teknologi pemerintah selalu menghabiskan anggaran besar.',
+      'Investasi teknologi pemerintah selalu menghabiskan anggaran besar tanpa manfaat nyata.',
       'Digitalisasi birokrasi menuntut perubahan pola pikir dan kesiapan SDM.',
       'Masyarakat menolak layanan berbasis komputer.',
       'Kolaborasi data hanya dapat dilakukan di tingkat pusat.',
@@ -345,9 +351,9 @@ const BASE_QUESTION_BANK: Question[] = [
     question:
       'Menjelang jam layanan tutup, seorang lansia datang dengan berkas fotokopi yang kurang satu lembar untuk keperluan berobat anaknya besok pagi. Tindakan Anda adalah...',
     options: [
-      'Memintanya kembali besok pagi karena jam layanan sudah hampir selesai.',
+      'Memintanya kembali besok pagi-pagi sekali dan mengambil nomor antrean baru karena jam layanan sudah hampir selesai dan petugas akan segera menutup loket.',
       'Menolak berkas dengan tegas karena SOP mewajibkan kelengkapan penuh.',
-      'Menerima sementara tanpa memberi penjelasan pasti kapan selesai.',
+      'Menerima sementara berkasnya, mencatat kekurangan fotokopinya, dan memintanya menunggu tanpa memberi penjelasan pasti kapan selesai diproses.',
       'Menyapa ramah, membantu fotokopi jika fasilitas tersedia, dan memproses berkas hingga tuntas sesuai SOP.',
       'Mengarahkannya ke loket pengaduan saja.',
     ],
@@ -366,7 +372,7 @@ const BASE_QUESTION_BANK: Question[] = [
       'Mengusulkan agar kembali ke formulir kertas selamanya.',
       'Ikut mengeluh di grup kantor bahwa sistem baru rumit.',
       'Mengajari mereka secara sabar dengan sesi panduan singkat dan ringkasan langkah praktis.',
-      'Mengambil alih pekerjaan pelaporan mereka seluruhnya.',
+      'Mengambil alih pekerjaan pelaporan mereka seluruhnya agar laporan tetap terkirim tepat waktu.',
     ],
     scores: [3, 1, 2, 5, 4],
     explanation:
@@ -380,7 +386,7 @@ const BASE_QUESTION_BANK: Question[] = [
       'Anda menerima email yang mengatasnamakan admin pusat meminta memasukkan kata sandi akun dinas melalui tautan pembaruan. Tindakan Anda adalah...',
     options: [
       'Segera mengisi data agar akun tidak terblokir.',
-      'Meneruskan tautan ke grup kerja agar rekan lain ikut memperbarui.',
+      'Meneruskan tautan ke grup kerja agar rekan lain ikut memperbarui kata sandi sebelum akun mereka terblokir.',
       'Tidak mengklik tautan, memverifikasi alamat pengirim, dan melaporkannya ke tim IT/keamanan siber.',
       'Membalas email menanyakan kata sandi mana yang diminta.',
       'Menghapus email tanpa memberi tahu siapa pun.',
@@ -396,10 +402,10 @@ const BASE_QUESTION_BANK: Question[] = [
     question:
       'Terjadi perbedaan pendapat tajam antara divisi Anda dan divisi lain mengenai pembagian tugas proyek lintas unit sehingga progres melambat. Sikap Anda adalah...',
     options: [
-      'Mempertahankan pendapat divisi sendiri agar terlihat dominan.',
+      'Mempertahankan pendapat divisi sendiri dalam setiap rapat koordinasi agar terlihat dominan dan tidak dianggap mengalah oleh divisi lain.',
       'Mengusulkan rapat koordinasi terbuka untuk menyepakati pembagian tugas berbasis target proyek bersama.',
       'Diam dan menunggu instruksi tertulis pimpinan puncak.',
-      'Mengerjakan bagian divisi sendiri tanpa peduli divisi lain.',
+      'Mengerjakan bagian divisi sendiri sesuai jadwal internal tanpa peduli keterlambatan atau kebutuhan koordinasi dari divisi lain.',
       'Melaporkan divisi lain ke pimpinan karena dianggap menghambat.',
     ],
     scores: [2, 5, 3, 4, 1],
@@ -413,7 +419,7 @@ const BASE_QUESTION_BANK: Question[] = [
       'Menjelang batas waktu laporan tahunan, komputer kantor mengalami gangguan teknis sementara Anda memiliki janji acara keluarga malam ini. Langkah Anda adalah...',
     options: [
       'Menyalahkan tim IT karena perangkat tidak dirawat.',
-      'Mengirim laporan apa adanya meski data belum lengkap.',
+      'Mengirim laporan apa adanya meski data belum lengkap, dengan catatan kekurangan akan menyusul setelah acara keluarga selesai malam ini.',
       'Memulihkan data di perangkat cadangan, mengabari keluarga untuk menyusul/menunda, dan menuntaskan laporan secara akurat.',
       'Langsung pulang tepat waktu karena acara keluarga lebih penting.',
       'Meminta rekan kerja mengambil alih seluruh laporan.',
@@ -431,7 +437,7 @@ const BASE_QUESTION_BANK: Question[] = [
     options: [
       'Ikut menyebarkan karena dikirim oleh rekan senior.',
       'Keluar grup diam-diam tanpa mengatakan apa pun.',
-      'Berdebat kasar di grup untuk mempermalukan pengirim.',
+      'Berdebat kasar di grup untuk mempermalukan pengirim di hadapan anggota lain agar ia kapok dan menghapus unggahan provokatif tersebut.',
       'Mengingatkan dengan sopan agar tidak menyebar info belum terverifikasi dan menjaga kerukunan, serta melapor melalui jalur resmi bila berlanjut.',
       'Mengabaikan karena dianggap candaan biasa.',
     ],
@@ -447,5 +453,9 @@ export const PAKET2: Question[] = [...PAKET2_TWK, ...PAKET2_TIU, ...PAKET2_TKP];
 
 export const PAKET3: Question[] = [...PAKET3_TWK, ...PAKET3_TIU, ...PAKET3_TKP];
 
-/** Seluruh bank soal (Paket 1 + 2 + 3 = 330 soal). */
-export const QUESTION_BANK: Question[] = [...PAKET1, ...PAKET2, ...PAKET3];
+export const PAKET4: Question[] = [...PAKET4_TWK, ...PAKET4_TIU, ...PAKET4_TKP];
+
+export const PAKET5: Question[] = [...PAKET5_TWK, ...PAKET5_TIU, ...PAKET5_TKP];
+
+/** Seluruh bank soal (Paket 1-5 = 550 soal). */
+export const QUESTION_BANK: Question[] = [...PAKET1, ...PAKET2, ...PAKET3, ...PAKET4, ...PAKET5];

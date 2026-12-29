@@ -7,6 +7,7 @@ import {
   Eraser,
   Flag,
   HelpCircle,
+  LogOut,
   Pencil,
   Timer,
   X,
@@ -33,6 +34,8 @@ interface CatExamViewProps {
   setShowConfirmModal: Dispatch<SetStateAction<boolean>>;
   navigateExamQuestion: (nextIdx: number) => void;
   submitExam: () => void;
+  /** Keluar ujian: save=true simpan draft untuk dilanjutkan, false buang sesi. */
+  onExitExam: (save: boolean) => void;
 }
 
 export default function CatExamView({
@@ -51,6 +54,7 @@ export default function CatExamView({
   setShowConfirmModal,
   navigateExamQuestion,
   submitExam,
+  onExitExam,
 }: CatExamViewProps) {
   // Anti-cheat ringan: hitung perpindahan tab selama ujian (peringatan saja,
   // tanpa auto-submit — ini aplikasi belajar mandiri).
@@ -67,6 +71,17 @@ export default function CatExamView({
   // Scratchpad/coretan: canvas overlay semi-transparan untuk hitung-hitungan.
   // Tetap terpasang saat tertutup agar coretan tidak hilang.
   const [scratchOpen, setScratchOpen] = useState(false);
+  const [showExitModal, setShowExitModal] = useState(false);
+  useEffect(() => {
+    if (!showExitModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowExitModal(false);
+      // Cegah shortcut A-E/1-5/R/panah mengubah jawaban di balik modal.
+      if (e.key !== 'Tab') e.stopPropagation();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [showExitModal]);
   const [navOpen, setNavOpen] = useState(false);
   // Kelompok navigator per subtes (run kategori berurutan).
   const navGroups: { category: string; start: number; end: number }[] = [];
@@ -134,7 +149,7 @@ export default function CatExamView({
       <header
         className={`sticky top-0 z-30 h-14 px-4 sm:px-6 border-b flex items-center justify-between ${c.surface}`}
       >
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex flex-1 items-center gap-2 sm:gap-3 min-w-0">
           <span
             className={`px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider border ${
               currentQ.category === 'TWK'
@@ -146,10 +161,17 @@ export default function CatExamView({
           >
             {currentQ.category}
           </span>
-          <span className="text-xs sm:text-sm font-semibold truncate">{examTitle}</span>
+          <span className="hidden truncate text-sm font-semibold sm:inline">{examTitle}</span>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <button
+            onClick={() => setShowExitModal(true)}
+            aria-label="Keluar dari ujian"
+            className={`inline-flex min-h-10 items-center gap-1.5 rounded-md border px-2.5 text-xs font-semibold transition-colors ${c.surfaceSub}`}
+          >
+            <LogOut className="w-3.5 h-3.5" /> Keluar
+          </button>
           <button
             onClick={() => setScratchOpen((v) => !v)}
             aria-pressed={scratchOpen}
@@ -189,6 +211,13 @@ export default function CatExamView({
           }}
         />
       </div>
+
+      <p
+        className={`border-b px-4 sm:px-6 py-1.5 text-center text-[11px] leading-relaxed ${c.muted}`}
+      >
+        Mode ujian seperti CAT asli: benar/salah, jumlah benar &amp; skor baru muncul setelah Kirim
+        Jawaban (tombol Selesai).
+      </p>
 
       {tabSwitches > warningDismissedAt && (
         <div className="border-b border-[#B45309]/50 bg-[#B45309]/10 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
@@ -427,7 +456,7 @@ export default function CatExamView({
       {/* Scratchpad Overlay */}
       <div
         className={`fixed inset-0 z-40 transition-opacity ${
-          scratchOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          scratchOpen ? 'opacity-100' : 'invisible opacity-0 pointer-events-none'
         }`}
         aria-hidden={!scratchOpen}
       >
@@ -445,13 +474,13 @@ export default function CatExamView({
           <span className={`text-xs font-semibold px-1 ${c.muted}`}>Coretan</span>
           <button
             onClick={clearScratch}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold ${c.surfaceSub}`}
+            className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold ${c.surfaceSub}`}
           >
             <Eraser className="w-3.5 h-3.5" /> Hapus
           </button>
           <button
             onClick={() => setScratchOpen(false)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ${c.primaryBtn}`}
+            className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ${c.primaryBtn}`}
           >
             <X className="w-3.5 h-3.5" /> Tutup
           </button>
@@ -462,30 +491,80 @@ export default function CatExamView({
       {showConfirmModal && (
         <div className="backdrop-enter fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Konfirmasi kumpulkan ujian"
             className={`modal-enter max-w-sm w-full border rounded-lg p-5 space-y-4 ${c.surface}`}
           >
             <div className="flex items-center gap-2 font-bold text-base">
               <HelpCircle className="w-5 h-5 text-[#B45309] dark:text-[#F59E0B]" />
-              Kumpulkan Ujian?
+              Kirim Jawaban?
             </div>
             <p className={`text-sm leading-relaxed ${c.muted}`}>
               Terjawab <strong className="tabular-nums">{Object.keys(answers).length}</strong> dari{' '}
-              <strong className="tabular-nums">{examQuestions.length}</strong> soal.
+              <strong className="tabular-nums">{examQuestions.length}</strong> soal · belum dijawab{' '}
+              <strong className="tabular-nums">
+                {examQuestions.length - Object.keys(answers).length}
+              </strong>
               {Object.values(flagged).filter(Boolean).length > 0 &&
-                ` Masih ada ${Object.values(flagged).filter(Boolean).length} soal ditandai ragu-ragu.`}
+                ` · ${Object.values(flagged).filter(Boolean).length} ditandai ragu-ragu`}
+              . Setelah dikirim, jumlah benar, skor, dan pembahasan akan ditampilkan.
             </p>
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => setShowConfirmModal(false)}
-                className={`px-3.5 py-1.5 rounded-md border text-xs font-semibold ${c.surfaceSub}`}
+                className={`min-h-11 px-4 rounded-md border text-sm font-semibold ${c.surfaceSub}`}
               >
                 Batal
               </button>
               <button
                 onClick={submitExam}
-                className={`px-3.5 py-1.5 rounded-md text-xs font-semibold ${c.primaryBtn}`}
+                className={`min-h-11 px-4 rounded-md text-sm font-semibold ${c.primaryBtn}`}
               >
-                Ya, Lihat Diagnostik
+                Ya, Kirim &amp; Lihat Hasil
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Confirm Exit Modal */}
+      {showExitModal && (
+        <div className="backdrop-enter fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Konfirmasi keluar ujian"
+            className={`modal-enter max-w-sm w-full border rounded-lg p-5 space-y-4 ${c.surface}`}
+          >
+            <div className="flex items-center gap-2 font-bold text-base">
+              <LogOut className="w-5 h-5 text-[#B45309] dark:text-[#F59E0B]" />
+              Keluar dari ujian?
+            </div>
+            <p className={`text-sm leading-relaxed ${c.muted}`}>
+              Terjawab <strong className="tabular-nums">{Object.keys(answers).length}</strong> dari{' '}
+              <strong className="tabular-nums">{examQuestions.length}</strong> soal · sisa waktu{' '}
+              <strong className="tabular-nums">{fmtClock(timeLeft)}</strong>. Timer berhenti selama
+              kamu keluar.
+            </p>
+            <div className="flex flex-col gap-2">
+              <button
+                onClick={() => onExitExam(true)}
+                className={`min-h-11 w-full rounded-md px-4 text-sm font-semibold ${c.primaryBtn}`}
+              >
+                Simpan &amp; Keluar (bisa dilanjutkan)
+              </button>
+              <button
+                onClick={() => onExitExam(false)}
+                className="min-h-11 w-full rounded-md border border-[#991B1B]/50 px-4 text-sm font-semibold text-[#991B1B] transition-colors hover:bg-[#991B1B]/10 dark:border-[#F87171]/50 dark:text-[#F87171]"
+              >
+                Buang Sesi Ini
+              </button>
+              <button
+                onClick={() => setShowExitModal(false)}
+                className={`min-h-11 w-full rounded-md border px-4 text-sm font-semibold ${c.surfaceSub}`}
+              >
+                Batal, Lanjut Mengerjakan
               </button>
             </div>
           </div>

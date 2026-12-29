@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { Bookmark, BookmarkCheck, ChevronDown, Search } from 'lucide-react';
 import MatrixGridSVG from '../components/MatrixGrid';
@@ -27,6 +28,13 @@ interface BankSoalViewProps {
   filteredBank: Question[];
 }
 
+/** Poin satu jawaban: TWK/TIU benar = 5, salah = 0; TKP sesuai skor opsi (1–5). */
+function earnedPoints(q: Question, answer: number | undefined): number {
+  if (answer === undefined) return 0;
+  if (q.category === 'TKP') return q.scores?.[answer] ?? 0;
+  return answer === q.correct ? 5 : 0;
+}
+
 export default function BankSoalView({
   c,
   bookmarks,
@@ -46,6 +54,43 @@ export default function BankSoalView({
   allSubtopics,
   filteredBank,
 }: BankSoalViewProps) {
+  // Skor sesi Bank Soal: hanya jawaban PERTAMA pada soal yang pembahasannya
+  // belum dibuka yang dihitung. Membuka pembahasan saja tidak dihitung salah,
+  // dan menjawab setelah melihat pembahasan tidak menaikkan jumlah benar.
+  const [countedAnswers, setCountedAnswers] = useState<Record<string, number>>({});
+  const [notCounted, setNotCounted] = useState<Record<string, boolean>>({});
+
+  const session = useMemo(() => {
+    const byId = new Map(QUESTION_BANK.map((q) => [q.id, q]));
+    let benar = 0;
+    let salah = 0;
+    let kurangOptimal = 0;
+    let skor = 0;
+    for (const [qId, answer] of Object.entries(countedAnswers)) {
+      const q = byId.get(qId);
+      if (!q) continue;
+      const earned = earnedPoints(q, answer);
+      skor += earned;
+      if (earned === 5) benar += 1;
+      else if (q.category === 'TKP') kurangOptimal += 1;
+      else salah += 1;
+    }
+    return { benar, salah, kurangOptimal, skor, dijawab: benar + salah + kurangOptimal };
+  }, [countedAnswers]);
+
+  const answerQuestion = (q: Question, idx: number) => {
+    if (countedAnswers[q.id] === undefined && !notCounted[q.id]) {
+      // Sudah pernah dijawab sebelumnya (umpan balik sudah tampil) atau
+      // pembahasan sudah dibuka: jawaban ini tidak masuk skor sesi.
+      if (practiceAnswers[q.id] !== undefined || openExplain[q.id]) {
+        setNotCounted((p) => ({ ...p, [q.id]: true }));
+      } else {
+        setCountedAnswers((p) => ({ ...p, [q.id]: idx }));
+      }
+    }
+    setPracticeAnswers((p) => ({ ...p, [q.id]: idx }));
+  };
+
   const searching = bankSearch.trim().length > 0;
   const displayed = searching
     ? filterByQuery(
@@ -66,13 +111,45 @@ export default function BankSoalView({
         <div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Bank Soal HOTS</h1>
           <p className={`text-sm mt-0.5 ${c.muted}`}>
-            330 soal orisinal, 3 paket penuh (90 TWK · 105 TIU · 135 TKP) lengkap dengan pembahasan
+            550 soal orisinal, 5 paket penuh (150 TWK · 175 TIU · 225 TKP) lengkap dengan pembahasan
             instan dan bookmark lokal.
           </p>
         </div>
         <div className={`text-xs font-medium tabular-nums ${c.muted}`}>
           Menampilkan {displayed.length} / {QUESTION_BANK.length} soal
         </div>
+      </div>
+
+      {/* Ringkasan skor sesi ini (bukan jumlah soal pada filter di atas) */}
+      <div
+        aria-live="polite"
+        className={`flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border p-3.5 text-sm tabular-nums ${c.surfaceSub}`}
+      >
+        <span className="font-bold">Sesi ini:</span>
+        <span className="font-bold text-[#14533C] dark:text-[#34D399]">
+          Benar {session.benar}
+        </span>
+        <span aria-hidden="true">·</span>
+        <span className="font-bold text-[#991B1B] dark:text-[#F87171]">
+          Salah {session.salah}
+        </span>
+        {session.kurangOptimal > 0 && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span className="font-bold text-[#B45309] dark:text-[#F59E0B]">
+              Kurang optimal {session.kurangOptimal}
+            </span>
+          </>
+        )}
+        <span aria-hidden="true">·</span>
+        <span>
+          dari {session.dijawab} dijawab · Skor {session.skor}/{session.dijawab * 5}
+        </span>
+        <span className={`w-full text-xs sm:w-auto ${c.muted}`}>
+          {session.dijawab === 0
+            ? 'Jawab soal di bawah untuk mulai — jumlah benar akan muncul di sini.'
+            : 'Hanya jawaban pertama sebelum pembahasan dibuka yang dihitung.'}
+        </span>
       </div>
 
       {/* Filter Bar */}
@@ -110,14 +187,14 @@ export default function BankSoalView({
         </select>
 
         <div
-          className={`flex min-h-10 min-w-[180px] flex-1 items-center gap-1.5 rounded-md border px-3 ${c.surfaceSub}`}
+          className={`flex min-h-11 min-w-[180px] flex-1 items-center gap-1.5 rounded-md border px-3 ${c.surfaceSub}`}
         >
           <Search className="w-3.5 h-3.5 opacity-60" />
           <input
             value={bankSearch}
             onChange={(e) => setBankSearch(e.target.value)}
             placeholder="Cari soal, subtopik, atau kata kunci..."
-            className="w-full bg-transparent text-sm outline-none"
+            className="min-h-11 w-full bg-transparent text-sm outline-none"
           />
         </div>
 
@@ -143,6 +220,11 @@ export default function BankSoalView({
           const chosen = practiceAnswers[q.id];
           const isSaved = bookmarks.includes(q.id);
           const showExp = !!openExplain[q.id] || chosen !== undefined;
+          const counted = countedAnswers[q.id];
+          const isNotCounted = !!notCounted[q.id];
+          const feedbackAnswer = counted ?? chosen;
+          const feedbackEarned = earnedPoints(q, feedbackAnswer);
+          const bestIdx = q.category === 'TKP' ? (q.scores?.indexOf(5) ?? -1) : -1;
 
           return (
             <div key={q.id} className={`space-y-4 rounded-lg border p-5 sm:p-6 ${c.surface}`}>
@@ -209,7 +291,7 @@ export default function BankSoalView({
                   return (
                     <button
                       key={idx}
-                      onClick={() => setPracticeAnswers((p) => ({ ...p, [q.id]: idx }))}
+                      onClick={() => answerQuestion(q, idx)}
                       className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-md border p-3.5 text-left text-sm transition-colors ${style}`}
                     >
                       <span>
@@ -235,6 +317,50 @@ export default function BankSoalView({
                   );
                 })}
               </div>
+
+              {chosen !== undefined && feedbackAnswer !== undefined && (
+                <div
+                  aria-live="polite"
+                  className={`rounded-md border p-3 text-sm font-bold ${
+                    feedbackEarned === 5
+                      ? 'border-[#14533C] bg-[#14533C]/10 text-[#14533C] dark:border-[#34D399] dark:bg-[#34D399]/10 dark:text-[#34D399]'
+                      : q.category === 'TKP'
+                        ? 'border-[#B45309] bg-[#B45309]/10 text-[#B45309] dark:border-[#F59E0B] dark:bg-[#F59E0B]/10 dark:text-[#F59E0B]'
+                        : 'border-[#991B1B] bg-[#991B1B]/10 text-[#991B1B] dark:border-[#F87171] dark:bg-[#F87171]/10 dark:text-[#F87171]'
+                  }`}
+                >
+                  {q.category === 'TKP'
+                    ? feedbackEarned === 5
+                      ? '✓ Benar — poin kamu: 5/5, ini jawaban terbaik.'
+                      : `Poin kamu: ${feedbackEarned}/5 — kurang optimal${
+                          bestIdx >= 0
+                            ? `, jawaban terbaik adalah ${String.fromCharCode(65 + bestIdx)} (5 poin)`
+                            : ', jawaban terbaik bernilai 5 poin'
+                        }.`
+                    : feedbackEarned === 5
+                      ? '✓ Benar — poin 5/5.'
+                      : `✗ Salah — kunci: ${
+                          q.correct !== undefined ? String.fromCharCode(65 + q.correct) : '?'
+                        } · poin 0/5.`}
+                  {counted !== undefined && chosen !== counted && (
+                    <span className="mt-0.5 block text-xs font-medium">
+                      Pilihan diubah setelah umpan balik tampil — skor sesi tetap memakai jawaban
+                      pertama ({String.fromCharCode(65 + counted)}).
+                    </span>
+                  )}
+                  {isNotCounted && (
+                    <span className="mt-0.5 block text-xs font-medium">
+                      Tidak dihitung di skor sesi ini karena pembahasan sudah dibuka atau soal
+                      sudah dijawab sebelumnya.
+                    </span>
+                  )}
+                </div>
+              )}
+              {chosen === undefined && showExp && (
+                <p className={`text-xs ${c.muted}`} aria-live="polite">
+                  Pembahasan dibuka tanpa menjawab — tidak dihitung sebagai salah di skor sesi.
+                </p>
+              )}
 
               <div className="pt-1">
                 <button

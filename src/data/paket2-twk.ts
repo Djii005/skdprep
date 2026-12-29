@@ -45,7 +45,7 @@ export const PAKET2_TWK: Question[] = [
     question:
       'Sebuah tim olahraga daerah menolak bertanding melawan tim dari provinsi lain karena alasan perbedaan budaya penonton. Sikap yang paling sesuai dengan semangat nasionalisme adalah...',
     options: [
-      'Mendukung penolakan demi menjaga harga diri daerah',
+      'Mendukung penolakan demi menjaga harga diri daerah dan membatalkan seluruh pertandingan antardaerah musim ini',
       'Meminta pertandingan dibatalkan permanen',
       'Mendorong pertandingan tetap berjalan dengan pengamanan dan semangat sportivitas antardaerah',
       'Mengusulkan kedua tim digabung paksa tanpa persiapan',
@@ -99,7 +99,7 @@ export const PAKET2_TWK: Question[] = [
       'Menghargai jasa pahlawan dengan tidak menyebarkan konten tersebut dan menyampaikan kritik yang beradab serta berbasis fakta sejarah',
       'Ikut membuat video serupa dengan gaya yang lebih menarik agar ikut viral dan memperoleh banyak pengikut di media sosial',
       'Mengancam kreator dengan kekerasan',
-      'Mengabaikan video tersebut karena sejarah perjuangan pahlawan dianggap tidak relevan lagi bagi kehidupan generasi muda masa kini',
+      'Mengabaikan video tersebut karena sejarah perjuangan pahlawan dianggap tidak relevan lagi bagi kehidupan generasi muda masa kini dan tidak perlu dihormati',
       'Menyebarkan video itu ke semua grup keluarga',
     ],
     correct: 0,
@@ -135,7 +135,7 @@ export const PAKET2_TWK: Question[] = [
       'Membagikan data setelah menghapus nama warga saja.',
       'Menolak, menjaga kerahasiaan data warga, dan melaporkan tawaran tersebut melalui saluran resmi instansi.',
       'Meminta komisi yang lebih besar sebelum membagikan data.',
-      'Membagikan hanya data warga yang sudah lama tidak menggunakan layanan.',
+      'Membagikan hanya data warga yang sudah lama tidak menggunakan layanan dan dianggap tidak akan mengeluh kepada perusahaan.',
     ],
     correct: 2,
     explanation:
@@ -148,7 +148,7 @@ export const PAKET2_TWK: Question[] = [
     question:
       'Anda menemukan bukti atasan memanipulasi data kehadiran untuk mencairkan tunjangan. Saluran yang paling tepat dan berintegritas adalah...',
     options: [
-      'Menyebarkan bukti ke media sosial dengan akun anonim',
+      'Menyebarkan bukti ke media sosial dengan akun anonim agar atasan malu dan publik ikut menghakimi',
       'Memeras atasan agar memberi Anda bagian',
       'Diam saja demi keamanan karier',
       'Melaporkan melalui saluran pengaduan resmi/whistleblowing system dengan bukti yang dimiliki',
@@ -165,7 +165,7 @@ export const PAKET2_TWK: Question[] = [
     question:
       'Dalam rapat, pimpinan meminta Anda menandatangani berita acara yang isinya tidak sesuai kejadian sebenarnya. Sikap berintegritas adalah...',
     options: [
-      'Menandatangani demi loyalitas kepada pimpinan',
+      'Menandatangani demi loyalitas kepada pimpinan meskipun isi berita acara tidak sesuai fakta',
       'Menandatangani lalu menulis catatan pribadi di rumah',
       'Meminta rekan lain yang menandatangani',
       'Menandatangani dengan nama samaran',
@@ -217,7 +217,7 @@ export const PAKET2_TWK: Question[] = [
     question:
       'Di wilayah perbatasan, warga menemukan patok batas negara yang bergeser dari posisi semula. Tindakan bela negara yang paling tepat adalah...',
     options: [
-      'Memindahkan kembali patok sendiri tanpa melapor',
+      'Memindahkan kembali patok sendiri tanpa melapor kepada aparat agar posisi batas cepat kembali seperti semula',
       'Mengabaikan karena itu urusan tentara',
       'Melaporkan temuan kepada aparat desa/TNI-Polri setempat dan tidak mengubah posisi patok',
       'Mengunggah foto patok dengan narasi provokatif',
@@ -252,7 +252,7 @@ export const PAKET2_TWK: Question[] = [
       'Seorang pemuda enggan mengikuti pembinaan kesadaran bela negara karena merasa bukan tentara. Penjelasan yang paling tepat adalah...',
     options: [
       'Bela negara memang hanya kewajiban TNI',
-      'Pembinaan kesadaran bela negara hanya diperuntukkan bagi pemuda yang bercita-cita menjadi tentara atau anggota kepolisian',
+      'Pembinaan kesadaran bela negara hanya diperuntukkan bagi pemuda yang bercita-cita menjadi tentara atau anggota kepolisian maupun prajurit TNI di masa depan',
       'Pemuda tersebut harus dipaksa mengikuti pembinaan tanpa perlu diberi penjelasan tentang makna bela negara bagi warga sipil',
       'Bela negara tidak relevan di masa damai',
       'Bela negara adalah hak dan kewajiban setiap warga negara sesuai Pasal 27 ayat (3) UUD 1945, diwujudkan sesuai profesi dan kemampuan masing-masing',
@@ -302,7 +302,7 @@ export const PAKET2_TWK: Question[] = [
     question:
       'Dalam keadaan darurat pertahanan, negara dapat mengerahkan sumber daya nasional termasuk warga terlatih. Dasar konstitusional pengerahan warga dalam pertahanan negara diatur dalam...',
     options: [
-      'Pasal 28E UUD 1945 tentang kebebasan berserikat',
+      'Pasal 28E UUD 1945 tentang kebebasan berserikat, berkumpul, dan mengeluarkan pendapat',
       'Pasal 31 UUD 1945 tentang pendidikan',
       'Pasal 30 UUD 1945 tentang usaha pertahanan dan keamanan negara',
       'Pasal 33 UUD 1945 tentang perekonomian',
@@ -355,7 +355,7 @@ export const PAKET2_TWK: Question[] = [
       'Sebuah daerah kaya sumber daya ingin memisahkan diri karena merasa hasil alamnya lebih banyak dinikmati pusat. Penyelesaian yang sesuai konsensus NKRI adalah...',
     options: [
       'Dialog dan perbaikan kebijakan pemerataan serta otonomi daerah dalam bingkai NKRI',
-      'Membiarkan daerah itu merdeka sendiri',
+      'Membiarkan daerah itu merdeka sendiri dan memisahkan diri dari NKRI tanpa dialog apa pun',
       'Mengirim pasukan untuk menaklukkan warga',
       'Menghentikan semua pembangunan di daerah itu',
       'Memindahkan seluruh penduduk daerah itu',

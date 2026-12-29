@@ -11,7 +11,7 @@ export type TabId =
   | 'tentang';
 
 export type ExamMode =
-  'full110' | 'paket2' | 'paket3' | Category | 'mini' | 'acak' | 'wrongbook' | 'tantang';
+  'full110' | 'paket2' | 'paket3' | 'paket4' | 'paket5' | Category | 'mini' | 'acak' | 'wrongbook' | 'tantang';
 
 /** Ujian yang sedang berjalan, tersimpan di localStorage untuk resume. */
 export interface ExamDraft {
@@ -23,6 +23,8 @@ export interface ExamDraft {
   examTitle: string;
   formasiId: string;
   savedAt: number;
+  /** Mode ujian asal draft; opsional agar draft lama tetap bisa dibaca. */
+  mode?: ExamMode;
 }
 
 export interface AuthorSocial {

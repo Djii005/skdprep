@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { GLOSSARY } from '../data/glossary';
 import type { GlossaryEntry } from '../data/glossary';
+import { materialExtraById } from '../data/materialExtras';
 import { STUDY_MATERIALS } from '../data/materials';
 import { filterByQuery, normalize } from '../lib/search';
 import type { Category, ThemeTokens } from '../types';
@@ -107,8 +108,8 @@ export default function MateriView({
             Materi & Cheat Sheet 2026
           </h1>
           <p className={`text-sm mt-0.5 ${c.muted}`}>
-            21 subtopik resmi KepmenPANRB 674/2026: ringkasan, poin kunci, trik cepat, dan jebakan
-            yang sering menjatuhkan.
+            21 subtopik resmi KepmenPANRB 674/2026: ringkasan, poin kunci, langkah pengerjaan,
+            contoh soal terbahas, trik cepat, dan jebakan yang sering menjatuhkan.
           </p>
         </div>
 
@@ -153,6 +154,7 @@ export default function MateriView({
           )}
           {materials.map((m) => {
             const open = openMateri === m.id;
+            const extra = materialExtraById.get(m.id);
             return (
               <div key={m.id} className={`border rounded-lg overflow-hidden ${c.surface}`}>
                 <button
@@ -209,6 +211,26 @@ export default function MateriView({
                           {m.jebakan}
                         </p>
                       </div>
+                    )}
+                    {extra && (
+                      <>
+                        <div>
+                          <h3 className="font-bold">Langkah pengerjaan</h3>
+                          <ol className="list-decimal list-outside pl-5 space-y-1.5 mt-1.5">
+                            {extra.langkah.map((step, i) => (
+                              <li key={i}>{step}</li>
+                            ))}
+                          </ol>
+                        </div>
+                        <div className={`p-3 rounded-md border space-y-2 ${c.surfaceSub}`}>
+                          <h3 className="font-bold">Contoh soal</h3>
+                          <p className="whitespace-pre-wrap">{extra.contoh.soal}</p>
+                          <p className={c.muted}>
+                            <span className="font-bold">Pembahasan: </span>
+                            {extra.contoh.pembahasan}
+                          </p>
+                        </div>
+                      </>
                     )}
                     <button
                       onClick={() => jumpToDrillSubtopic(m.category, m.subtopic)}

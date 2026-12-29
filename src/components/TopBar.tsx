@@ -306,7 +306,7 @@ export default function TopBar({
                 aria-label={user ? `Menu profil ${user.name}` : 'Menu profil & pengaturan'}
                 aria-expanded={menuOpen}
                 title={user ? user.name : 'Profil & Pengaturan'}
-                className={`grid h-9 w-9 cursor-pointer place-items-center rounded-md border text-sm font-bold uppercase transition-transform duration-200 hover:scale-105 motion-reduce:transform-none ${
+                className={`grid h-11 w-11 cursor-pointer place-items-center rounded-md border text-sm font-bold uppercase transition-transform duration-200 hover:scale-105 motion-reduce:transform-none ${
                   user
                     ? darkMode
                       ? 'border-[#34D399]/40 bg-[#34D399] text-[#0B1F17]'
@@ -361,10 +361,10 @@ export default function TopBar({
                     <div className="space-y-0.5">
                       <button
                         type="button"
-                        onClick={() => setMenuOpen(false)}
-                        className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-sm font-medium ${
-                          darkMode ? 'hover:bg-[#262623]' : 'hover:bg-[#F1F1EE]'
-                        }`}
+                        disabled
+                        aria-disabled="true"
+                        title="Segera hadir"
+                        className={`flex min-h-9 w-full cursor-not-allowed items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-sm font-medium opacity-60 ${c.muted}`}
                       >
                         <span className="inline-flex items-center gap-2">
                           <User className="h-3.5 w-3.5" /> Profil
@@ -373,10 +373,10 @@ export default function TopBar({
                       </button>
                       <button
                         type="button"
-                        onClick={() => setMenuOpen(false)}
-                        className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-sm font-medium ${
-                          darkMode ? 'hover:bg-[#262623]' : 'hover:bg-[#F1F1EE]'
-                        }`}
+                        disabled
+                        aria-disabled="true"
+                        title="Segera hadir"
+                        className={`flex min-h-9 w-full cursor-not-allowed items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-sm font-medium opacity-60 ${c.muted}`}
                       >
                         <span className="inline-flex items-center gap-2">
                           <Settings className="h-3.5 w-3.5" /> Pengaturan
@@ -494,7 +494,7 @@ export default function TopBar({
               onClick={() => setMobileNavOpen((v) => !v)}
               aria-label={mobileNavOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
               aria-expanded={mobileNavOpen}
-              className={`grid h-9 w-9 place-items-center rounded-md border p-2 lg:hidden ${c.surfaceSub}`}
+              className={`grid h-11 w-11 place-items-center rounded-md border p-2 lg:hidden ${c.surfaceSub}`}
             >
               {mobileNavOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>

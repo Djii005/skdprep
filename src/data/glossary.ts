@@ -635,4 +635,433 @@ export const GLOSSARY: GlossaryEntry[] = [
     definition:
       'Pengaturan alokasi waktu per soal saat ujian: kerjakan yang mudah dulu, tandai yang sulit untuk kembali lagi.',
   },
+  // --- TWK tambahan ---
+  {
+    term: 'Konstitusi',
+    category: 'TWK',
+    definition:
+      'Hukum dasar tertinggi yang mengatur bentuk negara, pembagian kekuasaan, dan hak warga negara; di Indonesia adalah UUD 1945.',
+  },
+  {
+    term: 'Pembukaan UUD 1945',
+    category: 'TWK',
+    definition:
+      'Bagian awal UUD 1945 yang memuat pernyataan kemerdekaan, cita-cita bangsa, dasar negara Pancasila, dan tujuan negara.',
+  },
+  {
+    term: 'Amandemen UUD 1945',
+    category: 'TWK',
+    definition:
+      'Perubahan pasal-pasal UUD 1945 yang dilakukan MPR pada 1999–2002 tanpa mengubah Pembukaan dan bentuk negara kesatuan.',
+  },
+  {
+    term: 'Demokrasi Pancasila',
+    category: 'TWK',
+    definition:
+      'Demokrasi yang berlandaskan nilai Pancasila: kedaulatan rakyat dijalankan dengan musyawarah, keadilan, dan penghormatan HAM.',
+  },
+  {
+    term: 'Kedaulatan Rakyat',
+    category: 'TWK',
+    definition:
+      'Prinsip bahwa kekuasaan tertinggi negara berada di tangan rakyat dan dilaksanakan menurut UUD 1945, antara lain lewat pemilu.',
+  },
+  {
+    term: 'Supremasi Hukum',
+    category: 'TWK',
+    definition:
+      'Prinsip bahwa hukum adalah kekuasaan tertinggi: semua orang dan lembaga negara tunduk pada hukum yang berlaku.',
+  },
+  {
+    term: 'Pemisahan Kekuasaan',
+    category: 'TWK',
+    definition:
+      'Pembagian kekuasaan negara ke legislatif, eksekutif, dan yudikatif agar saling mengawasi dan mengimbangi (checks and balances).',
+  },
+  {
+    term: 'Sistem Presidensial',
+    category: 'TWK',
+    definition:
+      'Sistem pemerintahan dengan presiden sebagai kepala negara sekaligus kepala pemerintahan; menteri diangkat dan bertanggung jawab kepada presiden.',
+  },
+  {
+    term: 'Desentralisasi',
+    category: 'TWK',
+    definition:
+      'Penyerahan urusan pemerintahan oleh pemerintah pusat kepada daerah otonom untuk diatur dan diurus sendiri.',
+  },
+  {
+    term: 'Dekonsentrasi',
+    category: 'TWK',
+    definition:
+      'Pelimpahan sebagian urusan pemerintahan pusat kepada gubernur sebagai wakil pemerintah pusat atau instansi vertikal di wilayah tertentu.',
+  },
+  {
+    term: 'Tugas Pembantuan',
+    category: 'TWK',
+    definition:
+      'Penugasan dari pemerintah pusat kepada daerah, atau dari pemerintah daerah kepada desa, untuk melaksanakan sebagian urusan pemerintahan.',
+  },
+  {
+    term: 'Pilkada',
+    category: 'TWK',
+    definition:
+      'Pemilihan kepala daerah (gubernur, bupati, wali kota) secara langsung oleh rakyat di daerah yang bersangkutan.',
+  },
+  {
+    term: 'Proklamasi Kemerdekaan',
+    category: 'TWK',
+    definition:
+      'Pernyataan kemerdekaan Indonesia yang dibacakan Soekarno pada 17 Agustus 1945, menandai lahirnya negara Indonesia.',
+  },
+  {
+    term: 'AGHT',
+    category: 'TWK',
+    definition:
+      'Ancaman, Gangguan, Hambatan, dan Tantangan: bentuk-bentuk gangguan terhadap ketahanan nasional yang harus dihadapi bangsa.',
+  },
+  {
+    term: 'Komponen Utama Pertahanan',
+    category: 'TWK',
+    definition:
+      'Kekuatan pertahanan yang siap digunakan, yaitu Tentara Nasional Indonesia (TNI) sebagai alat pertahanan negara.',
+  },
+  {
+    term: 'Komponen Pendukung Pertahanan',
+    category: 'TWK',
+    definition:
+      'Sumber daya nasional yang dapat meningkatkan kekuatan dan kemampuan komponen utama dan komponen cadangan pertahanan negara.',
+  },
+  {
+    term: 'Kata Baku',
+    category: 'TWK',
+    definition:
+      'Kata yang penulisannya sesuai kaidah bahasa Indonesia resmi, misalnya "apotek", "ijazah", dan "praktik" sebagai kata benda.',
+  },
+  {
+    term: 'Imbuhan',
+    category: 'TWK',
+    definition:
+      'Afiks yang ditambahkan pada kata dasar untuk membentuk kata baru: awalan (me-, ber-), sisipan (-em-), akhiran (-kan, -i), dan gabungannya.',
+  },
+  {
+    term: 'Kalimat Majemuk',
+    category: 'TWK',
+    definition:
+      'Kalimat dengan dua klausa atau lebih; setara bila dihubungkan kata seperti "dan", bertingkat bila memakai kata seperti "karena" atau "ketika".',
+  },
+  {
+    term: 'Kohesi dan Koherensi',
+    category: 'TWK',
+    definition:
+      'Kohesi adalah kepaduan bentuk antarkalimat (kata hubung, rujukan), koherensi adalah kepaduan makna sehingga paragraf mudah dipahami.',
+  },
+  // --- TIU tambahan ---
+  {
+    term: 'Kesimpulan',
+    category: 'TIU',
+    definition:
+      'Pernyataan akhir yang ditarik dari premis-premis; pada silogisme kesimpulan yang valid harus mengikuti premis secara pasti.',
+  },
+  {
+    term: 'Kontraposisi',
+    category: 'TIU',
+    definition:
+      'Bentuk setara implikasi "jika P maka Q", yaitu "jika bukan Q maka bukan P"; keduanya selalu bernilai sama.',
+  },
+  {
+    term: 'Konvers',
+    category: 'TIU',
+    definition:
+      'Kebalikan implikasi "jika P maka Q" menjadi "jika Q maka P"; tidak selalu setara, jadi tidak otomatis benar.',
+  },
+  {
+    term: 'Diagram Venn',
+    category: 'TIU',
+    definition:
+      'Gambar lingkaran himpunan untuk memvisualkan hubungan "semua", "sebagian", dan "tidak ada" pada soal silogisme.',
+  },
+  {
+    term: 'Himpunan',
+    category: 'TIU',
+    definition:
+      'Kumpulan objek yang terdefinisi jelas; soal TIU sering memakai irisan dan gabungan untuk menghitung anggota bersama.',
+  },
+  {
+    term: 'Peluang',
+    category: 'TIU',
+    definition:
+      'Kemungkinan terjadinya suatu kejadian: banyak hasil yang diinginkan dibagi banyak seluruh hasil yang mungkin, bernilai 0 sampai 1.',
+  },
+  {
+    term: 'Permutasi',
+    category: 'TIU',
+    definition:
+      'Susunan objek dengan memperhatikan urutan, misalnya menyusun 3 orang dari 5 untuk posisi berbeda.',
+  },
+  {
+    term: 'Kombinasi',
+    category: 'TIU',
+    definition:
+      'Pemilihan objek tanpa memperhatikan urutan, misalnya memilih 3 anggota tim dari 5 orang.',
+  },
+  {
+    term: 'Median',
+    category: 'TIU',
+    definition:
+      'Nilai tengah data yang sudah diurutkan; untuk data genap, rata-rata dua nilai di tengah.',
+  },
+  {
+    term: 'Modus (Statistika)',
+    category: 'TIU',
+    definition: 'Nilai yang paling sering muncul dalam sekumpulan data.',
+  },
+  {
+    term: 'Kecepatan',
+    category: 'TIU',
+    definition:
+      'Jarak yang ditempuh per satuan waktu; jarak = kecepatan × waktu, dan kecepatan rata-rata = total jarak dibagi total waktu.',
+  },
+  {
+    term: 'Debit',
+    category: 'TIU',
+    definition:
+      'Volume zat cair yang mengalir per satuan waktu, misalnya liter per menit; volume = debit × waktu.',
+  },
+  {
+    term: 'Skala',
+    category: 'TIU',
+    definition:
+      'Perbandingan jarak pada peta atau gambar dengan jarak sebenarnya, misalnya 1 : 50.000 berarti 1 cm mewakili 500 m.',
+  },
+  {
+    term: 'Aritmetika Sosial',
+    category: 'TIU',
+    definition:
+      'Hitungan keuangan sehari-hari: harga beli, harga jual, untung, rugi, diskon, bruto, neto, dan tara.',
+  },
+  {
+    term: 'Bunga Tunggal',
+    category: 'TIU',
+    definition:
+      'Bunga yang dihitung hanya dari modal awal setiap periode, sehingga besarnya tetap selama jangka waktu yang sama.',
+  },
+  {
+    term: 'Barisan Aritmetika',
+    category: 'TIU',
+    definition:
+      'Barisan bilangan dengan selisih tetap antar suku berurutan, misalnya 3, 7, 11, 15 dengan beda 4.',
+  },
+  {
+    term: 'Barisan Geometri',
+    category: 'TIU',
+    definition:
+      'Barisan bilangan dengan rasio tetap antar suku berurutan, misalnya 2, 6, 18, 54 dengan rasio 3.',
+  },
+  {
+    term: 'Persamaan Linear',
+    category: 'TIU',
+    definition:
+      'Persamaan berpangkat satu, misalnya 2x + 3 = 11; soal cerita sering diubah menjadi persamaan lalu diselesaikan untuk x.',
+  },
+  // --- TKP tambahan ---
+  {
+    term: 'Pelayanan Prima',
+    category: 'TKP',
+    definition:
+      'Pelayanan yang cepat, tepat, ramah, dan tuntas melampaui harapan pengguna layanan, tanpa diskriminasi.',
+  },
+  {
+    term: 'Standar Pelayanan',
+    category: 'TKP',
+    definition:
+      'Tolok ukur layanan yang wajib dipenuhi penyelenggara, meliputi persyaratan, prosedur, waktu, dan biaya layanan.',
+  },
+  {
+    term: 'Pengaduan Masyarakat',
+    category: 'TKP',
+    definition:
+      'Laporan warga atas layanan atau dugaan pelanggaran yang wajib diterima, ditindaklanjuti, dan dijawab secara bertanggung jawab.',
+  },
+  {
+    term: 'KKN',
+    category: 'TKP',
+    definition:
+      'Korupsi, Kolusi, dan Nepotisme: penyalahgunaan jabatan untuk keuntungan pribadi, persekongkolan melawan hukum, dan pengutamaan keluarga/kerabat.',
+  },
+  {
+    term: 'Suap',
+    category: 'TKP',
+    definition:
+      'Pemberian uang atau fasilitas untuk memengaruhi keputusan pejabat agar menguntungkan pemberi secara tidak sah.',
+  },
+  {
+    term: 'Pungutan Liar',
+    category: 'TKP',
+    definition:
+      'Pungutan biaya di luar ketentuan resmi dalam pelayanan, sering disebut pungli; ASN wajib menolak dan melaporkannya.',
+  },
+  {
+    term: 'Keamanan Siber',
+    category: 'TKP',
+    definition:
+      'Upaya melindungi sistem, jaringan, dan data dari serangan digital, termasuk kata sandi kuat dan kewaspadaan tautan palsu.',
+  },
+  {
+    term: 'Data Pribadi',
+    category: 'TKP',
+    definition:
+      'Data tentang individu yang teridentifikasi, seperti nama, nomor telepon, dan NIK; wajib dilindungi dan tidak dibagikan tanpa dasar hukum.',
+  },
+  {
+    term: 'Jejak Digital',
+    category: 'TKP',
+    definition:
+      'Rekam aktivitas seseorang di internet yang dapat bertahan lama; ASN perlu bijak agar unggahan tidak merusak kepercayaan publik.',
+  },
+  {
+    term: 'Etika Bermedia Sosial',
+    category: 'TKP',
+    definition:
+      'Kesantunan dan tanggung jawab saat berinteraksi di media sosial: saring sebelum membagikan, hindari ujaran kebencian dan hoaks.',
+  },
+  {
+    term: 'Disinformasi',
+    category: 'TKP',
+    definition:
+      'Informasi salah yang disebarkan dengan sengaja untuk menyesatkan; berbeda dari misinformasi yang tersebar tanpa niat jahat.',
+  },
+  {
+    term: 'Moderasi Beragama',
+    category: 'TKP',
+    definition:
+      'Cara beragama jalan tengah yang mengedepankan komitmen kebangsaan, toleransi, anti-kekerasan, dan penghargaan pada budaya lokal.',
+  },
+  {
+    term: 'Toleransi',
+    category: 'TKP',
+    definition:
+      'Sikap menghargai perbedaan keyakinan, pendapat, dan kebiasaan orang lain tanpa memaksakan pandangan sendiri.',
+  },
+  {
+    term: 'Inklusivitas',
+    category: 'TKP',
+    definition:
+      'Keterbukaan layanan dan lingkungan kerja bagi semua orang, termasuk penyandang disabilitas dan kelompok rentan.',
+  },
+  {
+    term: 'Manajemen Konflik',
+    category: 'TKP',
+    definition:
+      'Cara mengelola perbedaan pendapat di tempat kerja secara konstruktif: dengarkan, fokus pada masalah, cari solusi bersama.',
+  },
+  {
+    term: 'Kecerdasan Emosional',
+    category: 'TKP',
+    definition:
+      'Kemampuan mengenali dan mengelola emosi diri serta memahami emosi orang lain dalam bekerja dan melayani.',
+  },
+  {
+    term: 'Berorientasi Pelayanan',
+    category: 'TKP',
+    definition:
+      'Nilai BerAKHLAK: memahami dan memenuhi kebutuhan masyarakat dengan ramah, cekatan, solutif, dan dapat diandalkan.',
+  },
+  {
+    term: 'Prioritas Kerja',
+    category: 'TKP',
+    definition:
+      'Pengurutan tugas berdasarkan urgensi dan dampaknya, misalnya mendahulukan layanan yang menyangkut keselamatan atau tenggat resmi.',
+  },
+  // --- Umum tambahan 2 ---
+  {
+    term: 'NIP',
+    category: 'Umum',
+    definition:
+      'Nomor Induk Pegawai: nomor identitas 18 digit bagi PNS yang memuat tanggal lahir, tahun-bulan pengangkatan CPNS, jenis kelamin, dan nomor urut.',
+  },
+  {
+    term: 'Pemberkasan',
+    category: 'Umum',
+    definition:
+      'Pengumpulan dan pengunggahan dokumen oleh peserta lulus akhir sebagai syarat penetapan NIP dan pengangkatan CPNS.',
+  },
+  {
+    term: 'Seleksi Administrasi',
+    category: 'Umum',
+    definition:
+      'Tahap pemeriksaan kelengkapan dan kesesuaian dokumen pendaftaran dengan syarat formasi sebelum peserta mengikuti SKD.',
+  },
+  {
+    term: 'e-Meterai',
+    category: 'Umum',
+    definition:
+      'Meterai elektronik resmi untuk dokumen digital, dibubuhkan melalui sistem yang ditunjuk pemerintah dan dapat diverifikasi keasliannya.',
+  },
+  {
+    term: 'Akreditasi',
+    category: 'Umum',
+    definition:
+      'Penilaian kelayakan perguruan tinggi atau program studi oleh lembaga akreditasi; peringkatnya sering menjadi syarat formasi cumlaude.',
+  },
+  {
+    term: 'Kualifikasi Pendidikan',
+    category: 'Umum',
+    definition:
+      'Jenjang dan program studi yang disyaratkan untuk melamar suatu formasi; ijazah pelamar harus sesuai dengan yang ditetapkan.',
+  },
+  {
+    term: 'Formasi Khusus',
+    category: 'Umum',
+    definition:
+      'Jalur kebutuhan khusus dalam seleksi CPNS, antara lain cumlaude, disabilitas, diaspora, putra/putri Papua, dan olahragawan berprestasi.',
+  },
+  {
+    term: 'Jabatan Fungsional',
+    category: 'Umum',
+    definition:
+      'Jabatan berbasis keahlian atau keterampilan tertentu, misalnya auditor, guru, dan perawat, dengan jenjang karier fungsional.',
+  },
+  {
+    term: 'Jabatan Pelaksana',
+    category: 'Umum',
+    definition:
+      'Jabatan yang melaksanakan tugas pelayanan dan administrasi pemerintahan sesuai bidang tugas unit kerja.',
+  },
+  {
+    term: 'Pangkat dan Golongan',
+    category: 'Umum',
+    definition:
+      'Kedudukan PNS dalam susunan kepegawaian, dinyatakan dalam golongan ruang dari I/a sampai IV/e sesuai pendidikan dan masa kerja.',
+  },
+  {
+    term: 'Pengembangan Kompetensi',
+    category: 'Umum',
+    definition:
+      'Upaya meningkatkan pengetahuan dan keterampilan ASN melalui pelatihan, kursus, seminar, atau tugas belajar.',
+  },
+  {
+    term: 'Penilaian Kinerja',
+    category: 'Umum',
+    definition:
+      'Evaluasi capaian hasil kerja dan perilaku ASN secara berkala sebagai dasar pengembangan karier dan pemberian tunjangan.',
+  },
+  {
+    term: 'Sasaran Kinerja Pegawai',
+    category: 'Umum',
+    definition:
+      'Rencana dan target kinerja yang harus dicapai ASN dalam satu periode, disusun selaras dengan target organisasi.',
+  },
+  {
+    term: 'Tunjangan Kinerja',
+    category: 'Umum',
+    definition:
+      'Penghasilan tambahan ASN yang besarnya dikaitkan dengan capaian kinerja dan kelas jabatan, berbeda antarinstansi.',
+  },
+  {
+    term: 'Mutasi',
+    category: 'Umum',
+    definition:
+      'Perpindahan tugas atau lokasi kerja ASN antarunit atau antarinstansi sesuai kebutuhan organisasi dan ketentuan yang berlaku.',
+  },
 ];

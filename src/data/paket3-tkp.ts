@@ -12,7 +12,7 @@ export const PAKET3_TKP: Question[] = [
       'Mengarahkan pelaku usaha tersebut untuk membaca ulang bagian penjelasan panduan dan bertanya kepada penyelia jika masih bingung.',
       'Membantu menerjemahkan istilah-istilah teknis yang sulit tersebut secara lisan dengan sabar hingga ia memahami maksud setiap poinnya.',
       'Menyampaikan bahwa standar bahasa regulasi memang demikian sehingga sebaiknya ia menyewa konsultan agar lebih cepat paham.',
-      'Menjelaskan istilah teknis dengan bahasa sederhana disertai contoh sesuai bidang usahanya, serta mencatat masukan tersebut untuk penyempurnaan glosarium panduan instansi.',
+      'Menjelaskan istilah teknis dengan bahasa sederhana dan contoh bidang usahanya, lalu mencatat masukan untuk glosarium panduan.',
       'Memintanya menebak saja maksud istilah tersebut agar seluruh kolom segera terisi dan urusan cepat selesai.',
     ],
     scores: [3, 4, 2, 5, 1],
@@ -26,7 +26,7 @@ export const PAKET3_TKP: Question[] = [
     question:
       'Sebagai ASN baru di dinas sosial, Anda didekati seorang peneliti lepas yang meminta daftar kontak dan alamat penerima manfaat program daerah tanpa surat izin resmi, dengan alasan hendak melakukan survei kemanusiaan. Tindakan yang paling sesuai adalah...',
     options: [
-      'Menolak secara sopan karena melanggar kerahasiaan data pribadi, menjelaskan prosedur resmi pengajuan izin riset, serta menawarkan data agregat anonim yang terbuka untuk publik.',
+      'Menolak sopan demi kerahasiaan data pribadi, menjelaskan prosedur izin riset resmi, dan menawarkan data agregat anonim.',
       'Menyatakan bahwa Anda tidak memiliki wewenang mengambil keputusan dan memintanya berdiskusi langsung dengan atasan Anda.',
       'Mengirimkan seluruh basis data penerima manfaat tersebut demi mendukung kegiatan kemanusiaan tanpa memedulikan aturan kerahasiaan.',
       'Memberikan sebagian informasi seperti nama kelurahan dan nomor telepon tertentu yang dianggap tidak terlalu sensitif tanpa izin resmi.',
@@ -47,7 +47,7 @@ export const PAKET3_TKP: Question[] = [
       'Mendengarkan ringkasan persoalannya secara singkat sebelum jam tutup lalu memberikan brosur panduan hak pekerja beserta kontak resmi pengaduan.',
       'Mengeluh karena harus menunda waktu pulang, namun tetap menjawab pertanyaannya secara terburu-buru tanpa penjelasan yang memadai.',
       'Menyampaikan secara sopan bahwa jam layanan hampir berakhir dan mengarahkannya mendaftar sesi konsultasi penuh pada esok pagi.',
-      'Tetap melayani konsultasi awal dengan empati hingga kebutuhan mendesaknya tertangani secara garis besar, mencatat detail kasusnya, dan menjadwalkan tindak lanjut resmi pada hari kerja berikutnya.',
+      'Tetap melayani konsultasi awal dengan empati, mencatat detail kasusnya, dan menjadwalkan tindak lanjut resmi esok hari.',
     ],
     scores: [1, 4, 2, 3, 5],
     explanation:
@@ -60,7 +60,7 @@ export const PAKET3_TKP: Question[] = [
     question:
       'Sebagai ASN baru di dinas perdagangan yang melayani pendampingan sertifikasi produk, Anda ditugaskan membantu seorang perajin yang ternyata merupakan pesaing usaha keluarga Anda sendiri. Bagaimana sikap Anda?',
     options: [
-      'Melaporkan potensi konflik kepentingan kepada atasan, meminta tugas dialihkan ke rekan lain, dan memastikan perajin tetap dilayani tanpa penundaan.',
+      'Melaporkan konflik kepentingan kepada atasan, meminta tugas dialihkan, dan memastikan perajin tetap dilayani tepat waktu.',
       'Tetap memberikan pelayanan standar secara objektif dan setara tanpa mengungkapkan hubungan persaingan usaha keluarga Anda.',
       'Melayani perajin tersebut secara sekadarnya saja dibandingkan pemohon lain agar usaha keluarga Anda tidak tersaingi terlalu cepat.',
       'Menjalankan pendampingan sesuai prosedur dan membatasi komunikasi hanya pada kebutuhan sertifikasi.',
@@ -79,8 +79,8 @@ export const PAKET3_TKP: Question[] = [
     options: [
       'Mengabaikan surat tersebut dan menghapusnya dari daftar tindak lanjut agar citra unit penyuluhan tidak terlihat buruk di hadapan pimpinan.',
       'Mencatat keluhan petani ke dalam rekapitulasi laporan bulanan instansi sesuai SOP dan menunggu jadwal rapat evaluasi rutin.',
-      'Membalas surat dengan permohonan maaf atas ketidakpuasan tersebut dan meneruskan rincian keluhan ke tim teknis untuk ditindaklanjuti.',
-      'Merespons dengan empati tanpa bersikap defensif, mengakui keterbatasan cakupan materi, berkoordinasi dengan penyuluh lapangan untuk meninjau kondisi tanah desa tersebut, serta menyusun penyesuaian materi edukasi.',
+      'Membalas surat dengan permohonan maaf atas ketidakpuasan tersebut dan meneruskan rincian keluhan ke tim teknis untuk ditindaklanjuti pada rapat teknis berikutnya.',
+      'Merespons empatik, mengakui keterbatasan materi, mengoordinasikan peninjauan tanah desa dengan penyuluh lapangan, dan menyesuaikan materi.',
       'Menjawab surat bahwa materi sudah sesuai standar nasional sehingga kegagalan panen kemungkinan besar akibat kesalahan penerapan oleh petani sendiri.',
     ],
     scores: [1, 3, 4, 5, 2],
@@ -94,11 +94,11 @@ export const PAKET3_TKP: Question[] = [
     question:
       'Anda adalah ASN baru di badan pendapatan daerah yang baru mengalihkan pendaftaran konsultasi pajak bumi dan bangunan ke aplikasi ponsel pintar. Seorang nelayan tradisional yang terbiasa berkomunikasi tatap muka dan tidak memiliki ponsel pintar datang menanyakan perubahan objek pajaknya. Langkah Anda adalah...',
     options: [
-      'Tetap melayani kebutuhannya secara tatap muka dengan ramah, membantu menginput permohonan melalui perangkat kantor, serta menginformasikan saluran layanan non-digital yang tetap tersedia di instansi.',
+      'Tetap melayani tatap muka dengan ramah, membantu input permohonan lewat perangkat kantor, dan menginformasikan saluran non-digital yang tersedia.',
       'Menertawakan ketidaktahuannya terhadap perkembangan teknologi dan menyuruhnya pulang karena menghambat modernisasi kantor.',
       'Menegaskan bahwa seluruh proses kini wajib mandiri lewat ponsel pintar sehingga ia harus membelinya terlebih dahulu sebelum bisa dilayani.',
       'Menyampaikan kebijakan baru terkait aplikasi tersebut dan menyarankan nelayan meminta bantuan keluarga atau perangkat desa untuk mengaksesnya.',
-      'Membantu menjelaskan alur perubahan objek pajak secara langsung dan mengarahkan petugas loket lain yang sedang luang untuk membantu pengisian data.',
+      'Membantu menjelaskan alur perubahan objek pajak secara langsung dan mengarahkan petugas loket lain yang sedang luang untuk membantu pengisian data hingga permohonan tercatat.',
     ],
     scores: [5, 1, 2, 3, 4],
     explanation:
@@ -115,7 +115,7 @@ export const PAKET3_TKP: Question[] = [
       'Memperbarui informasi di situs web saja tanpa memberi tahu peserta secara langsung, dengan harapan mereka rutin memantau pengumuman sendiri.',
       'Melaporkan perubahan jadwal tersebut kepada koordinator panitia dan menunggu instruksi teknis mengenai cara penyampaiannya kepada peserta.',
       'Menyembunyikan keterlambatan penyampaian informasi tersebut dan menyalahkan peserta yang tidak mengetahui jadwal baru pada hari wawancara.',
-      'Segera menghubungi seluruh peserta melalui berbagai saluran resmi yang tersedia untuk menyampaikan perubahan jadwal, meminta maaf secara tulus, serta memastikan setiap peserta mengonfirmasi penerimaan informasi baru tersebut.',
+      'Segera menghubungi seluruh peserta lewat saluran resmi, meminta maaf, dan memastikan konfirmasi penerimaan jadwal baru.',
     ],
     scores: [4, 2, 3, 1, 5],
     explanation:
@@ -132,7 +132,7 @@ export const PAKET3_TKP: Question[] = [
       'Mengarahkan perajin untuk datang dan menanyakan langsung status pengujian sampelnya ke bagian laboratorium yang berwenang.',
       'Memberikan janji palsu bahwa hasil pasti keluar sore ini agar perajin segera pergi, lalu mengabaikan tindak lanjut dengan unit teknis.',
       'Meminta perajin menunggu saja tanpa kejelasan waktu karena Anda merasa keterlambatan tersebut bukan tanggung jawab bagian Anda.',
-      'Berinisiatif menghubungi unit teknis untuk memperoleh progres aktual dan estimasi pasti penyelesaian, menyampaikan situasi secara jujur dengan empati, serta membantu menyiapkan surat keterangan proses uji jika dibutuhkan untuk keperluan pameran.',
+      'Menghubungi unit teknis untuk progres dan estimasi pasti, menyampaikan situasi jujur dengan empati, dan membantu surat keterangan proses uji untuk pameran.',
     ],
     scores: [4, 3, 1, 2, 5],
     explanation:
@@ -145,11 +145,11 @@ export const PAKET3_TKP: Question[] = [
     question:
       'Mitra dari organisasi masyarakat ingin ikut merancang program literasi, tetapi usul mereka bertentangan dengan pedoman teknis instansi. Sikap Anda adalah...',
     options: [
-      'Mengajak mitra memetakan usul yang sejalan dengan pedoman, menjelaskan batas aturan secara terbuka, dan menyepakati peran masing-masing.',
+      'Mengajak mitra memetakan usul yang sejalan pedoman, menjelaskan batas aturan, dan menyepakati peran masing-masing.',
       'Menolak seluruh masukan mitra karena pedoman teknis tidak boleh dibahas dengan pihak luar.',
       'Menerima semua usul mitra agar hubungan tetap harmonis meskipun menyimpang dari pedoman.',
       'Mencatat masukan mitra dan meneruskannya ke atasan tanpa memberi tanggapan apa pun.',
-      'Meminta mitra menyesuaikan usulnya dengan pedoman lalu membahas kembali rancangan programnya.',
+      'Meminta mitra menyesuaikan usulnya dengan pedoman secara tertulis lalu membahas kembali rancangan programnya pada pertemuan berikutnya.',
     ],
     scores: [5, 2, 1, 3, 4],
     explanation:
@@ -162,11 +162,11 @@ export const PAKET3_TKP: Question[] = [
     question:
       'Seorang kontak di instansi lain sering membantu mempercepat data untuk unit Anda. Kini ia meminta dibalas dengan akses istimewa ke layanan kantor Anda. Sikap Anda adalah...',
     options: [
-      'Berterima kasih, menjelaskan layanan harus mengikuti antrean dan prosedur yang sama, serta menawarkan bantuan informasi resmi.',
+      'Berterima kasih, menjelaskan layanan mengikuti antrean dan prosedur sama, serta menawarkan bantuan informasi resmi.',
       'Memberi akses istimewa sebagai balas budi agar kerja sama berikutnya tetap lancar.',
       'Mengabaikan permintaannya dan berhenti berkomunikasi dengannya.',
       'Menyampaikan permintaan itu ke atasan tanpa menjelaskan aturan layanan kepadanya.',
-      'Menolak akses istimewa secara sopan dan menunjukkan jalur layanan resmi yang dapat ia gunakan.',
+      'Menolak akses istimewa secara sopan dan menunjukkan jalur layanan resmi beserta syarat dan estimasi waktunya agar dapat ia gunakan.',
     ],
     scores: [5, 1, 2, 3, 4],
     explanation:
@@ -183,7 +183,7 @@ export const PAKET3_TKP: Question[] = [
       'Memakai definisi tim Anda saja dan membiarkan mitra menyesuaikan sendiri.',
       'Mengubah data mitra agar tampak sesuai dengan definisi tim Anda.',
       'Melaporkan perbedaan definisi kepada atasan dan menunggu keputusan.',
-      'Membuat tabel padanan definisi kedua tim untuk dipakai sementara.',
+      'Membuat tabel padanan definisi kedua tim untuk dipakai sementara selama data gabungan masih dikumpulkan dari masing-masing wilayah.',
     ],
     scores: [5, 2, 1, 3, 4],
     explanation:
@@ -197,10 +197,10 @@ export const PAKET3_TKP: Question[] = [
       'Dalam forum koordinasi, perwakilan daerah menyampaikan kendala yang belum pernah Anda dengar dan berpotensi mengubah rencana. Sikap Anda adalah...',
     options: [
       'Memotong pembicaraan karena agenda forum harus selesai tepat waktu.',
-      'Mencatat kendala tersebut untuk dibahas pada forum berikutnya.',
+      'Mencatat kendala tersebut untuk dibahas pada forum berikutnya setelah data pendukungnya dilengkapi oleh perwakilan daerah yang menyampaikan kendala itu.',
       'Memberi kesempatan perwakilan daerah menjelaskan kendalanya secara singkat.',
       'Mengabaikan kendala tersebut karena rencana awal sudah disetujui pimpinan.',
-      'Menggali data pendukung kendala itu, mengajak forum menilai dampaknya, dan menyepakati penyesuaian rencana bila diperlukan.',
+      'Menggali data pendukung kendala itu, menilai dampaknya bersama forum, dan menyepakati penyesuaian rencana bila perlu.',
     ],
     scores: [2, 3, 4, 1, 5],
     explanation:
@@ -217,7 +217,7 @@ export const PAKET3_TKP: Question[] = [
       'Menolak sponsor tersebut tanpa menjelaskan ketentuan kerja sama instansi.',
       'Mengalihkan tawaran sponsor ke unit lain agar bukan Anda yang menolak.',
       'Menjelaskan ketentuan netralitas dan tata cara kerja sama, lalu menawarkan skema dukungan yang tidak mengendalikan isi kegiatan.',
-      'Menerima sponsor tetapi menegosiasikan ukuran logo agar lebih kecil.',
+      'Menerima sponsor tetapi menegosiasikan ukuran logo agar lebih kecil, sementara pemilihan pembicara tetap mengikuti usulan perusahaan sponsor.',
     ],
     scores: [1, 3, 2, 5, 4],
     explanation:
@@ -230,7 +230,7 @@ export const PAKET3_TKP: Question[] = [
     question:
       'Rekan dari unit lain berulang kali datang meminta bantuan mendesak di luar jam kerja untuk tugas yang sebenarnya dapat direncanakan. Sikap Anda adalah...',
     options: [
-      'Selalu membantu tanpa batas agar hubungan antarunit tetap baik.',
+      'Selalu membantu tanpa batas agar hubungan antarunit tetap baik, meskipun permintaan mendesak di luar jam kerja itu berulang hampir setiap pekan.',
       'Menolak semua permintaannya mulai sekarang tanpa penjelasan.',
       'Membantu bila Anda sedang luang dan memintanya memberi tahu lebih awal lain kali.',
       'Membantu sambil menyebarkan keluhan tentang rekan tersebut ke grup kantor.',
@@ -251,7 +251,7 @@ export const PAKET3_TKP: Question[] = [
       'Menyimpan kontaknya saja karena prosedur resmi belum tersedia.',
       'Meminta ahli tersebut memberi rekomendasi berbayar kepada unit Anda.',
       'Mengusulkan ke atasan skema narasumber sesuai ketentuan, menyiapkan kebutuhan materi, dan menghubungi ahli melalui jalur resmi.',
-      'Menanyakan kesediaan ahli tersebut menjadi narasumber pada kegiatan mendatang.',
+      'Menanyakan kesediaan ahli tersebut menjadi narasumber pada kegiatan mendatang dan mencatat topik yang dapat ia sampaikan untuk unit Anda.',
     ],
     scores: [2, 3, 1, 5, 4],
     explanation: 'Opsi D (poin 5) memanfaatkan jejaring secara profesional melalui prosedur resmi.',
@@ -266,7 +266,7 @@ export const PAKET3_TKP: Question[] = [
       'Mengajak mitra menelaah data per wilayah, mendengar masukan warga, dan menyusun perbaikan bersama.',
       'Ikut menyalahkan warga agar hubungan dengan mitra tidak rusak.',
       'Menyembunyikan hasil survei wilayah tersebut dari laporan bersama.',
-      'Menyampaikan hasil survei apa adanya dalam rapat evaluasi.',
+      'Menyampaikan hasil survei apa adanya dalam rapat evaluasi bersama mitra, termasuk wilayah yang belum mencapai target program kolaborasi tersebut.',
       'Mengusulkan evaluasi penyebab tidak tercapainya target sebelum program dilanjutkan.',
     ],
     scores: [5, 1, 2, 3, 4],
@@ -280,11 +280,11 @@ export const PAKET3_TKP: Question[] = [
     question:
       'Seorang pegawai baru berasal dari daerah yang mayoritas warganya berbeda agama dengan lingkungan kantor. Ia tampak canggung saat kegiatan keagamaan kantor. Sikap Anda adalah...',
     options: [
-      'Mengajaknya berbincang, menjelaskan kegiatan tersebut bersifat sukarela, dan memastikan ia tidak merasa wajib mengikuti ritual agama lain.',
+      'Mengajaknya berbincang, menjelaskan kegiatan bersifat sukarela, dan memastikan ia tak wajib mengikuti ritual agama lain.',
       'Membiarkannya saja karena urusan keyakinan adalah urusan pribadi.',
       'Mendorongnya ikut seluruh rangkaian agar cepat membaur dengan pegawai lain.',
       'Menghindari mengajaknya dalam kegiatan kantor apa pun agar tidak canggung.',
-      'Menanyakan apakah ia nyaman mengikuti kegiatan kantor dan menawarkan pendampingan seperlunya.',
+      'Menanyakan apakah ia nyaman mengikuti kegiatan kantor dan menawarkan pendampingan seperlunya selama masa penyesuaian di lingkungan kerja baru.',
     ],
     scores: [5, 3, 2, 1, 4],
     explanation:
@@ -299,9 +299,9 @@ export const PAKET3_TKP: Question[] = [
     options: [
       'Menolak permintaan tersebut agar semua pegawai diperlakukan persis sama.',
       'Memenuhi permintaan tanpa mengatur pengganti sehingga piket kosong.',
-      'Mencarikan rekan pengganti yang bersedia bertukar jadwal dengannya.',
+      'Mencarikan rekan pengganti yang bersedia bertukar jadwal dengannya untuk hari ibadah tersebut, lalu menyampaikan hasil tukaran kepada koordinator piket.',
       'Menyindir rekan tersebut di depan tim karena dianggap mencari kemudahan.',
-      'Mengatur jadwal secara adil dengan mempertimbangkan waktu ibadah semua pegawai dan kebutuhan layanan, lalu mengomunikasikannya terbuka.',
+      'Mengatur jadwal adil dengan mempertimbangkan waktu ibadah semua pegawai dan kebutuhan layanan, lalu mengomunikasikannya terbuka.',
     ],
     scores: [2, 3, 4, 1, 5],
     explanation:
@@ -316,7 +316,7 @@ export const PAKET3_TKP: Question[] = [
     options: [
       'Tetap memakai materi formal karena bahasa Indonesia adalah bahasa resmi.',
       'Meminta warga belajar bahasa Indonesia terlebih dahulu sebelum mengikuti sosialisasi.',
-      'Menambahkan penjelasan lisan dalam bahasa daerah saat sosialisasi berlangsung.',
+      'Menambahkan penjelasan lisan dalam bahasa daerah saat sosialisasi berlangsung, terutama pada bagian istilah yang sulit dipahami warga sasaran program.',
       'Mengganti seluruh materi ke bahasa daerah tanpa versi bahasa Indonesia.',
       'Menyediakan ringkasan dwibahasa dan pendamping penerjemah lokal, sambil tetap memakai bahasa Indonesia sebagai bahasa utama.',
     ],
@@ -331,7 +331,7 @@ export const PAKET3_TKP: Question[] = [
     question:
       'Seorang rekan perempuan yang baru kembali dari cuti melahirkan sering diberi tugas ringan tanpa ditanya, padahal ia ingin kembali ke tugas utamanya. Sikap Anda adalah...',
     options: [
-      'Membiarkan pembagian tugas itu karena dianggap bentuk perhatian.',
+      'Membiarkan pembagian tugas itu karena dianggap bentuk perhatian kepada rekan yang baru kembali bekerja setelah menjalani cuti melahirkan.',
       'Menganggap perempuan pascamelahirkan memang sebaiknya tidak memegang tugas penting.',
       'Menambah tugasnya melebihi rekan lain agar membuktikan kemampuannya.',
       'Menanyakan kesiapan dan keinginannya, lalu mengusulkan pembagian tugas berdasarkan kompetensi dan kesepakatan dengan atasan.',
@@ -350,8 +350,8 @@ export const PAKET3_TKP: Question[] = [
       'Ikut tertawa karena candaan tersebut dianggap biasa di kantor.',
       'Melaporkan semua pegawai yang tertawa ke atasan tanpa berbicara dengan mereka.',
       'Diam saja karena rekan tersebut tidak menyampaikan protes secara terbuka.',
-      'Menegur dengan sopan bahwa candaan berbasis asal daerah dapat menyinggung, mengalihkan pembicaraan, dan menanyakan kabar rekan tersebut secara pribadi.',
-      'Tidak ikut bercanda dan mengajak rekan tersebut bergabung dalam percakapan lain.',
+      'Menegur sopan bahwa candaan asal daerah dapat menyinggung, mengalihkan pembicaraan, dan menanyakan kabar rekan itu secara pribadi.',
+      'Tidak ikut bercanda dan mengajak rekan tersebut bergabung dalam percakapan lain yang lebih netral bersama beberapa pegawai dari unit berbeda.',
     ],
     scores: [1, 2, 3, 5, 4],
     explanation:
@@ -366,7 +366,7 @@ export const PAKET3_TKP: Question[] = [
     options: [
       'Tetap menjalankan jadwal awal karena program kantor lebih penting daripada pantangan lokal.',
       'Membatalkan bakti sosial tanpa berdiskusi dengan tokoh desa.',
-      'Menanyakan pantangan tersebut kepada perangkat desa sebelum menentukan jadwal.',
+      'Menanyakan pantangan tersebut kepada perangkat desa sebelum menentukan jadwal, termasuk hari dan lokasi yang sebaiknya dihindari selama kegiatan berlangsung.',
       'Berdiskusi dengan tokoh adat dan perangkat desa untuk menyesuaikan hari, lokasi, dan tata cara kegiatan tanpa mengurangi tujuan program.',
       'Menyerahkan seluruh penyesuaian kepada panitia lokal tanpa pendampingan.',
     ],
@@ -385,7 +385,7 @@ export const PAKET3_TKP: Question[] = [
       'Mengarahkan pertanyaan dengan bahasa sederhana langsung kepada warga, memberi waktu menjawab, dan melibatkan pendamping seperlunya.',
       'Meminta warga datang kembali tanpa pendamping agar dapat dilayani langsung.',
       'Melayani seperti biasa tanpa menyesuaikan cara berkomunikasi.',
-      'Menanyakan kepada pendamping cara komunikasi yang paling nyaman bagi warga tersebut.',
+      'Menanyakan kepada pendamping cara komunikasi yang paling nyaman bagi warga tersebut, termasuk kecepatan bicara dan kebutuhan alat bantu yang digunakan.',
     ],
     scores: [2, 5, 1, 3, 4],
     explanation:
@@ -401,7 +401,7 @@ export const PAKET3_TKP: Question[] = [
       'Ikut membagikan kode Anda bila sedang tidak berada di kantor.',
       'Diam saja karena kebiasaan itu sudah lama berjalan.',
       'Tidak ikut membagikan kode dan menyarankan rekan memakai akun masing-masing.',
-      'Melaporkan grup tersebut ke atasan tanpa memberi tahu rekan-rekan.',
+      'Melaporkan grup tersebut ke atasan tanpa memberi tahu rekan-rekan, agar pimpinan yang menegur kebiasaan membagikan kode verifikasi itu.',
       'Mengingatkan risiko keamanan, menolak membagikan kode pribadi, dan mengusulkan pengaturan akses resmi per petugas.',
     ],
     scores: [1, 2, 4, 3, 5],
@@ -417,7 +417,7 @@ export const PAKET3_TKP: Question[] = [
     options: [
       'Mengabaikannya karena bukan situs resmi instansi Anda.',
       'Mencoba mengisi formulir palsu itu dengan data asal untuk melihat isinya.',
-      'Melaporkan tautan itu kepada atasan langsung.',
+      'Melaporkan tautan itu kepada atasan langsung pada hari yang sama agar dapat diteruskan kepada unit yang berwenang menangani keamanan informasi instansi.',
       'Mengirim tautan tersebut ke grup kantor tanpa peringatan agar rekan waspada.',
       'Menyimpan tangkapan layar sebagai bukti, melaporkan ke unit TI dan kanal pengaduan resmi, serta mengumumkan kanal resmi kepada warga.',
     ],
@@ -436,7 +436,7 @@ export const PAKET3_TKP: Question[] = [
       'Mengumpulkan bukti kegagalan dari beberapa pegawai, mengusulkan mode luring/penanda manual terverifikasi, dan memberi panduan sementara.',
       'Menyuruh pegawai lapangan mencari sinyal sejauh apa pun setiap hari.',
       'Menunggu sampai pengembang aplikasi memperbaiki masalahnya sendiri.',
-      'Menyampaikan keluhan pegawai lapangan kepada pengelola aplikasi.',
+      'Menyampaikan keluhan pegawai lapangan kepada pengelola aplikasi melalui laporan tertulis yang memuat contoh waktu dan lokasi kegagalan pencatatan.',
     ],
     scores: [1, 5, 2, 3, 4],
     explanation:
@@ -449,7 +449,7 @@ export const PAKET3_TKP: Question[] = [
     question:
       'Anda diminta membuat video pendek layanan publik, tetapi belum pernah mengedit video. Tenggatnya dua hari lagi. Langkah Anda adalah...',
     options: [
-      'Menolak tugas tersebut karena bukan keahlian utama Anda.',
+      'Menolak tugas tersebut karena bukan keahlian utama Anda dan menyarankan tugas video diberikan kepada pegawai yang sudah terbiasa mengedit.',
       'Mengunduh video instansi lain dan mengganti logonya agar cepat selesai.',
       'Mempelajari dasar penyuntingan dari tutorial resmi, membuat draf sederhana, dan meminta masukan rekan sebelum tayang.',
       'Membuat video seadanya tanpa memeriksa ketepatan informasi layanan.',
@@ -470,7 +470,7 @@ export const PAKET3_TKP: Question[] = [
       'Menghapus berkas lama yang dianggap tidak penting tanpa persetujuan.',
       'Mengusulkan penamaan dan folder baku, memetakan berkas aktif, dan memigrasikannya bertahap dengan daftar inventaris.',
       'Memindahkan semua berkas ke komputer pribadi agar lebih mudah Anda kelola.',
-      'Merapikan berkas yang menjadi tanggung jawab Anda sendiri.',
+      'Merapikan berkas yang menjadi tanggung jawab Anda sendiri dengan nama yang lebih jelas agar mudah ditemukan saat dibutuhkan untuk audit.',
     ],
     scores: [3, 1, 5, 2, 4],
     explanation: 'Opsi C (poin 5) menata arsip digital secara sistematis dan dapat diaudit.',
@@ -482,8 +482,8 @@ export const PAKET3_TKP: Question[] = [
     question:
       'Seorang warga mengirim dokumen melalui pesan pribadi ke nomor Anda karena mengira itu nomor resmi layanan. Sikap Anda adalah...',
     options: [
-      'Memproses dokumen dari pesan pribadi tersebut agar warga tidak kecewa.',
-      'Mengarahkan warga ke kanal resmi, menjelaskan nomor Anda bukan kanal layanan, dan menghapus dokumen pribadi dari ponsel setelah memastikan ia terkirim ke kanal resmi.',
+      'Memproses dokumen dari pesan pribadi tersebut agar warga tidak kecewa, lalu meneruskannya secara manual kepada petugas layanan yang bertugas hari itu.',
+      'Mengarahkan warga ke kanal resmi, menjelaskan nomor Anda bukan kanal layanan, dan menghapus dokumen dari ponsel setelah terkirim resmi.',
       'Meneruskan dokumen itu ke grup kantor agar segera ditangani.',
       'Membalas singkat bahwa ia salah nomor tanpa memberi tahu kanal resmi.',
       'Memberi tahu alamat kanal resmi layanan kepada warga tersebut.',
@@ -501,7 +501,7 @@ export const PAKET3_TKP: Question[] = [
       'Mengeluh di depan warga bahwa sistem baru menyusahkan petugas.',
       'Kembali memakai catatan manual tanpa mencatat ke sistem sama sekali.',
       'Mempelajari menu baru, membuat catatan pintasan untuk tim, dan menyampaikan kendala spesifik ke pengelola sistem.',
-      'Menunggu hingga terbiasa dengan tampilan baru tersebut.',
+      'Menunggu hingga terbiasa dengan tampilan baru tersebut melalui pemakaian sehari-hari, meskipun antrean layanan pada awalnya berjalan lebih lambat.',
       'Bertanya kepada rekan yang sudah memahami menu baru.',
     ],
     scores: [2, 1, 5, 3, 4],
@@ -518,7 +518,7 @@ export const PAKET3_TKP: Question[] = [
       'Mengingatkan rekan tentang persetujuan dan perlindungan anak, memintanya menurunkan unggahan, dan mengusulkan dokumentasi resmi yang aman.',
       'Diam saja karena unggahan itu berada di akun pribadi rekan.',
       'Melaporkan rekan tersebut ke atasan tanpa berbicara dengannya.',
-      'Menyarankan rekan mengaburkan wajah anak-anak pada unggahan berikutnya.',
+      'Menyarankan rekan mengaburkan wajah anak-anak pada unggahan berikutnya dan membatasi keterangan lokasi kegiatan agar identitas penerima bantuan tidak mudah dikenali.',
     ],
     scores: [1, 5, 2, 3, 4],
     explanation:
@@ -532,8 +532,8 @@ export const PAKET3_TKP: Question[] = [
       'Anda menemukan kesalahan hitung pada rekap yang menjadi dasar keputusan atasan, tetapi keputusan sudah diumumkan. Langkah Anda adalah...',
     options: [
       'Diam saja agar tidak menimbulkan masalah baru.',
-      'Mengoreksi rekap diam-diam tanpa memberi tahu pihak yang memakai data lama.',
-      'Segera menyampaikan kesalahan beserta dampaknya kepada atasan, menyiapkan data koreksi, dan mengusulkan cara pemberitahuan kepada pihak terkait.',
+      'Mengoreksi rekap diam-diam tanpa memberi tahu pihak yang memakai data lama, dengan harapan keputusan yang terlanjur diumumkan tidak perlu diubah lagi.',
+      'Segera menyampaikan kesalahan dan dampaknya kepada atasan, menyiapkan data koreksi, dan mengusulkan pemberitahuan kepada pihak terkait.',
       'Menyalahkan rekan yang membantu menyusun rekap tersebut.',
       'Memperbaiki rekap dan menyerahkan versi baru kepada atasan.',
     ],
@@ -551,7 +551,7 @@ export const PAKET3_TKP: Question[] = [
       'Pulang lebih awal tanpa memberi tahu siapa pun.',
       'Menawarkan bantuan pada bagian yang dapat Anda kerjakan dan menyepakati pembagian agar tidak tumpang tindih.',
       'Mengambil alih seluruh tugas rekan dan mengklaimnya sebagai capaian Anda.',
-      'Menunggu rekan meminta bantuan terlebih dahulu.',
+      'Menunggu rekan meminta bantuan terlebih dahulu, karena khawatir tawaran bantuan justru dianggap mencampuri tanggung jawab pekerjaannya hari ini.',
       'Membantu bila rekan tersebut meminta bantuan secara langsung.',
     ],
     scores: [2, 5, 1, 3, 4],
@@ -566,7 +566,7 @@ export const PAKET3_TKP: Question[] = [
       'Atasan memberi umpan balik bahwa laporan Anda terlalu panjang dan sulit dipahami pimpinan. Respons Anda adalah...',
     options: [
       'Membela diri bahwa laporan panjang menunjukkan ketelitian.',
-      'Meminta contoh laporan yang diharapkan dan merevisi struktur laporan berikutnya.',
+      'Meminta contoh laporan yang diharapkan dan merevisi struktur laporan berikutnya mengikuti urutan serta gaya bahasa pada contoh tersebut.',
       'Menerima masukan, mempelajari kebutuhan pembaca, membuat ringkasan eksekutif, dan meminta umpan balik atas draf perbaikan.',
       'Mengabaikan masukan tersebut pada laporan berikutnya.',
       'Memendekkan laporan berikutnya sebisa Anda.',
@@ -586,7 +586,7 @@ export const PAKET3_TKP: Question[] = [
       'Menolak semua kegiatan di luar kantor agar aman.',
       'Memeriksa ketentuan benturan kepentingan dan izin kegiatan luar, lalu meminta persetujuan tertulis bila diizinkan.',
       'Memakai data internal instansi sebagai bahan presentasi berbayar.',
-      'Berkonsultasi kepada atasan sebelum menerima tawaran tersebut.',
+      'Berkonsultasi kepada atasan sebelum menerima tawaran tersebut, termasuk menyampaikan besaran honor dan materi yang akan dibawakan di acara itu.',
     ],
     scores: [2, 3, 5, 1, 4],
     explanation:
@@ -602,7 +602,7 @@ export const PAKET3_TKP: Question[] = [
       'Membalas kritik dengan menyinggung kesalahan lama rekan tersebut.',
       'Diam dan tidak lagi menyampaikan usulan pada rapat berikutnya.',
       'Menanggapi substansi kritik dengan tenang, meminta contoh perbaikan, dan menyempurnakan usulan setelah rapat.',
-      'Meminta atasan menegur rekan senior tersebut karena membuat Anda malu.',
+      'Meminta atasan menegur rekan senior tersebut karena membuat Anda malu di depan peserta rapat yang berasal dari beberapa unit kerja lain.',
       'Mendengarkan kritik tersebut dan mencatat poin yang relevan.',
     ],
     scores: [1, 2, 5, 3, 4],
@@ -617,7 +617,7 @@ export const PAKET3_TKP: Question[] = [
     options: [
       'Menghindari tugas presentasi dengan menyerahkannya selalu kepada rekan.',
       'Berlatih terstruktur, meminta umpan balik setelah presentasi, dan mengikuti pelatihan komunikasi yang relevan.',
-      'Membaca seluruh teks presentasi agar tidak melakukan kesalahan.',
+      'Membaca seluruh teks presentasi agar tidak melakukan kesalahan, meskipun cara itu membuat paparan terdengar kaku dan kurang menarik bagi masyarakat.',
       'Memalsukan data program agar presentasi terlihat meyakinkan.',
       'Mempersiapkan materi presentasi lebih awal dari biasanya.',
     ],
@@ -635,7 +635,7 @@ export const PAKET3_TKP: Question[] = [
       'Menolak dengan sopan, menjelaskan daftar hadir adalah dokumen pertanggungjawaban, dan menyarankan pencatatan peserta sebenarnya.',
       'Menandatangani dengan nama samaran agar tidak terlacak.',
       'Menghindar tanpa memberi jawaban yang jelas.',
-      'Menolak menandatangani daftar hadir tersebut.',
+      'Menolak menandatangani daftar hadir tersebut karena Anda memang tidak mengikuti kegiatan yang dicatat dalam dokumen pertanggungjawaban itu.',
     ],
     scores: [1, 5, 2, 3, 4],
     explanation:
@@ -648,10 +648,10 @@ export const PAKET3_TKP: Question[] = [
     question:
       'Seorang peserta pelatihan menyebarkan selebaran yang mengajak menolak membayar pajak karena negara dianggap tidak sah. Sikap Anda adalah...',
     options: [
-      'Mengumpulkan selebaran tersebut, menyampaikan kepada penyelenggara dan atasan untuk ditindaklanjuti sesuai aturan, serta tetap menjaga suasana pelatihan kondusif.',
+      'Mengumpulkan selebaran, melaporkannya kepada penyelenggara dan atasan sesuai aturan, serta menjaga suasana pelatihan tetap kondusif.',
       'Membiarkan selebaran beredar karena peserta berhak menyampaikan pendapat.',
       'Membaca selebaran itu keras-keras untuk mempermalukan penyebarnya.',
-      'Meminta peserta berhenti menyebarkan selebaran selama pelatihan berlangsung.',
+      'Meminta peserta berhenti menyebarkan selebaran selama pelatihan berlangsung dan menyimpan sisa selebaran agar tidak dibagikan kepada peserta lainnya.',
       'Mencatat kejadian tersebut untuk laporan kegiatan.',
     ],
     scores: [5, 2, 1, 4, 3],
@@ -667,8 +667,8 @@ export const PAKET3_TKP: Question[] = [
     options: [
       'Mengucilkannya dari tim agar tidak memengaruhi pegawai lain.',
       'Menyebarkan kecurigaan tentang rekan tersebut ke seluruh kantor.',
-      'Diam saja karena keyakinan pribadi bukan urusan kantor.',
-      'Mendekatinya secara empatik, mengajak berdiskusi, dan menyampaikan kekhawatiran melalui jalur pembinaan/atasan bila ada indikasi membahayakan.',
+      'Diam saja karena keyakinan pribadi bukan urusan kantor, selama rekan tersebut masih menyelesaikan tugas-tugas yang menjadi tanggung jawabnya.',
+      'Mendekatinya empatik, mengajak berdiskusi, dan menyampaikan kekhawatiran melalui jalur pembinaan bila ada indikasi membahayakan.',
       'Mengajaknya mengikuti kegiatan positif bersama tim.',
     ],
     scores: [2, 1, 3, 5, 4],
@@ -686,7 +686,7 @@ export const PAKET3_TKP: Question[] = [
       'Menolak permintaan itu dan menjelaskan setiap warga berhak beribadah serta menyampaikan aspirasi melalui musyawarah yang menghormati hukum.',
       'Meminta warga memasang spanduknya sendiri di luar kantor.',
       'Menerima surat permintaan warga untuk diteruskan ke atasan.',
-      'Menolak memasang spanduk bernada penolakan terhadap kelompok tertentu.',
+      'Menolak memasang spanduk bernada penolakan terhadap kelompok tertentu karena kantor harus melayani seluruh warga tanpa membedakan latar belakangnya.',
     ],
     scores: [1, 5, 2, 3, 4],
     explanation:
@@ -699,7 +699,7 @@ export const PAKET3_TKP: Question[] = [
     question:
       'Dalam diskusi internal, seorang pegawai menyatakan kelompok tertentu tidak pantas menjadi ASN karena asal-usulnya. Sikap Anda adalah...',
     options: [
-      'Diam saja agar diskusi tidak menjadi panjang.',
+      'Diam saja agar diskusi tidak menjadi panjang dan agenda internal berikutnya dapat segera dibahas oleh seluruh peserta yang hadir.',
       'Menegaskan ASN dinilai dari kompetensi dan integritas, bukan asal-usul, serta mengajak diskusi kembali ke substansi.',
       'Setuju diam-diam karena merasa kelompok tersebut memang berbeda.',
       'Mengalihkan topik pembicaraan ke agenda berikutnya.',
@@ -718,8 +718,8 @@ export const PAKET3_TKP: Question[] = [
     options: [
       'Meneruskan pesan tersebut agar warga lebih waspada.',
       'Menghapus pesan itu dari ponsel Anda saja.',
-      'Tidak meneruskan, memeriksa kebenaran informasi, menyampaikan klarifikasi dari sumber resmi, dan melaporkan ajakan boikot bantuan melalui kanal yang tersedia.',
-      'Membalas pesan tersebut dengan bantahan singkat di grup.',
+      'Tidak meneruskan, memeriksa kebenaran informasi, menyampaikan klarifikasi resmi, dan melaporkan ajakan boikot bantuan melalui kanal tersedia.',
+      'Membalas pesan tersebut dengan bantahan singkat di grup, tanpa memeriksa sumber resmi atau melaporkan ajakan boikot bantuan yang terkandung di dalamnya.',
       'Membiarkan pesan beredar karena bukan Anda yang membuatnya.',
     ],
     scores: [1, 3, 5, 4, 2],
@@ -734,9 +734,9 @@ export const PAKET3_TKP: Question[] = [
       'Seorang tokoh masyarakat menawarkan bantuan dana kegiatan kantor asalkan penerima manfaat dipilih dari kelompoknya saja. Sikap Anda adalah...',
     options: [
       'Menerima dana tersebut dan mengikuti syarat pemberi bantuan.',
-      'Menolak dana tersebut tanpa menjelaskan kriteria penerima manfaat program.',
+      'Menolak dana tersebut tanpa menjelaskan kriteria penerima manfaat program, karena khawatir penjelasan panjang justru menimbulkan perdebatan dengan tokoh masyarakat itu.',
       'Menerima dana tetapi diam-diam membagikannya ke semua kelompok.',
-      'Menjelaskan penerima manfaat ditentukan berdasarkan kriteria kebutuhan yang objektif; bantuan hanya diterima bila tanpa syarat diskriminatif dan melalui prosedur resmi.',
+      'Menjelaskan penerima manfaat ditentukan kriteria kebutuhan objektif; bantuan hanya diterima tanpa syarat diskriminatif dan melalui prosedur resmi.',
       'Menolak syarat pemilihan penerima manfaat berdasarkan kelompok.',
     ],
     scores: [1, 3, 2, 5, 4],
@@ -751,8 +751,8 @@ export const PAKET3_TKP: Question[] = [
     options: [
       'Ikut duduk agar tidak dianggap tidak solider dengan rekan.',
       'Memarahi pegawai tersebut di depan seluruh peserta upacara.',
-      'Tetap mengikuti upacara dengan khidmat, lalu mengajak rekan berdiskusi dan menyampaikan persoalan pembinaan kepada atasan bila ajakan itu berulang.',
-      'Diam saja dan berpura-pura tidak melihat kejadian tersebut.',
+      'Tetap mengikuti upacara khidmat, lalu mengajak rekan berdiskusi dan menyampaikan persoalan pembinaan kepada atasan bila ajakan berulang.',
+      'Diam saja dan berpura-pura tidak melihat kejadian tersebut, karena khawatir teguran di tengah upacara justru mengganggu kekhidmatan acara.',
       'Tetap berdiri mengikuti upacara sampai selesai.',
     ],
     scores: [1, 2, 5, 3, 4],

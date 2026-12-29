@@ -2,6 +2,7 @@
 // tren skor antar-percobaan, dan analisis kecepatan/kesalahan.
 // Fungsi murni dari Attempt — tanpa dependensi eksternal.
 import type { Attempt, Category } from '../types';
+import { projectAttempt } from './projection';
 
 export interface SubtopicAccuracy {
   subtopic: string;
@@ -9,6 +10,8 @@ export interface SubtopicAccuracy {
   earned: number;
   max: number;
   total: number;
+  /** Soal yang dijawab; answered === 0 berarti sub-materi belum dicoba. */
+  answered: number;
   /** 0-100, earned/max (TKP: poin diperoleh dari maks 5 per soal). */
   pct: number;
 }
@@ -27,11 +30,13 @@ export function subtopicAccuracy(attempt: Attempt): SubtopicAccuracy[] {
         earned: 0,
         max: 0,
         total: 0,
+        answered: 0,
         pct: 0,
       } as SubtopicAccuracy);
     cur.earned += d.earned;
     cur.max += 5;
     cur.total += 1;
+    if (d.userAns !== undefined) cur.answered += 1;
     map.set(key, cur);
   }
   return [...map.values()]
@@ -43,8 +48,15 @@ export interface TrendPoint {
   id: number;
   date: string;
   title: string;
-  /** Skor dinormalisasi ke skala 550 agar antar-paket sebanding. */
+  /**
+   * Proyeksi per kategori (lib/projection) — angka yang sama dengan
+   * header hasil. Sebanding dengan projectedMax, yang hanya 550 bila
+   * percobaan memuat ketiga kategori.
+   */
   projTotal: number;
+  projectedMax: number;
+  isPartial: boolean;
+  missingCategories: Category[];
 }
 
 export interface TrendSummary {
@@ -58,12 +70,18 @@ export interface TrendSummary {
 export function trendSummary(history: Attempt[]): TrendSummary {
   const points = [...history]
     .sort((a, b) => a.id - b.id)
-    .map((h) => ({
-      id: h.id,
-      date: h.date,
-      title: h.title,
-      projTotal: h.totalMax > 0 ? Math.round((h.totalScore / h.totalMax) * 550) : 0,
-    }));
+    .map((h) => {
+      const p = projectAttempt(h);
+      return {
+        id: h.id,
+        date: h.date,
+        title: h.title,
+        projTotal: p.projTotal,
+        projectedMax: p.projectedMax,
+        isPartial: p.isPartial,
+        missingCategories: p.missingCategories,
+      };
+    });
   const best = points.reduce((m, p) => Math.max(m, p.projTotal), 0);
   const average =
     points.length > 0
@@ -73,9 +91,14 @@ export function trendSummary(history: Attempt[]): TrendSummary {
 }
 
 export interface SpeedAnalysis {
-  /** Rata-rata detik per soal terjawab, per kategori (0 bila tidak ada). */
+  /**
+   * Rata-rata detik per soal terjawab DENGAN waktu tercatat (>0 detik),
+   * per kategori; 0 bila tidak ada entri berwaktu.
+   */
   avgSecByCategory: Record<Category, number>;
   answeredByCategory: Record<Category, number>;
+  /** Penyebut rata-rata di atas: terjawab dan timeSpentSec > 0. */
+  timedByCategory: Record<Category, number>;
   /** Salah dan dijawab <10 detik (terburu-buru). */
   rushedWrong: number;
   /** Salah setelah >90 detik (terjebak). */
@@ -86,6 +109,7 @@ export interface SpeedAnalysis {
 export function speedAnalysis(attempt: Attempt): SpeedAnalysis {
   const timeSum: Record<Category, number> = { TWK: 0, TIU: 0, TKP: 0 };
   const answered: Record<Category, number> = { TWK: 0, TIU: 0, TKP: 0 };
+  const timed: Record<Category, number> = { TWK: 0, TIU: 0, TKP: 0 };
   let rushedWrong = 0;
   let trappedWrong = 0;
   let unanswered = 0;
@@ -97,18 +121,23 @@ export function speedAnalysis(attempt: Attempt): SpeedAnalysis {
       continue;
     }
     answered[cat] += 1;
-    timeSum[cat] += d.timeSpentSec || 0;
+    const t = d.timeSpentSec || 0;
+    // 0 detik = waktu tidak tercatat; jangan encerkan rata-rata.
+    if (t > 0) {
+      timeSum[cat] += t;
+      timed[cat] += 1;
+    }
     if (!d.isPerfect) {
-      const t = d.timeSpentSec || 0;
       if (t > 0 && t < 10) rushedWrong += 1;
       if (t > 90) trappedWrong += 1;
     }
   }
 
-  const avg = (cat: Category) => (answered[cat] > 0 ? Math.round(timeSum[cat] / answered[cat]) : 0);
+  const avg = (cat: Category) => (timed[cat] > 0 ? Math.round(timeSum[cat] / timed[cat]) : 0);
   return {
     avgSecByCategory: { TWK: avg('TWK'), TIU: avg('TIU'), TKP: avg('TKP') },
     answeredByCategory: answered,
+    timedByCategory: timed,
     rushedWrong,
     trappedWrong,
     unanswered,

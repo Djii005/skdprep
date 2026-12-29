@@ -1,7 +1,7 @@
 {
   "background_color": "#14533C",
   "categories": ["education", "productivity"],
-  "description": "Simulasi CAT, 330 soal dalam 3 paket penuh, materi KepmenPANRB 674/2026, soal harian, dan analisis kelemahan SKD CPNS. Gratis, tanpa paywall, tanpa wajib akun.",
+  "description": "Simulasi CAT, 550 soal dalam 5 paket penuh, materi KepmenPANRB 674/2026, soal harian, dan analisis kelemahan SKD CPNS. Gratis, tanpa paywall, tanpa wajib akun.",
   "display": "standalone",
   "icons": [
     { "purpose": "any", "sizes": "192x192", "src": "icon-192.png", "type": "image/png" },

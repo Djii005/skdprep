@@ -26,6 +26,7 @@ export default function CatSetupView({
   const [wrongCount] = useState(() => loadWrongIds().length);
   const [challengeLink, setChallengeLink] = useState('');
   const [linkCopied, setLinkCopied] = useState(false);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
 
   const createChallenge = async () => {
     const seed = Math.random().toString(36).slice(2, 10);
@@ -45,7 +46,9 @@ export default function CatSetupView({
         <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Simulasi CAT</h1>
         <p className={`text-sm mt-1 leading-relaxed max-w-2xl ${c.muted}`}>
           Pilih paket ujian. Waktu pengerjaan tiap soal direkam otomatis untuk analisis kelemahan &
-          perilaku di halaman Evaluasi.
+          perilaku di halaman Evaluasi. Seperti CAT asli, benar/salah, jumlah benar, dan skor baru
+          muncul setelah kamu mengumpulkan jawaban — selama ujian hanya jumlah terjawab yang
+          ditampilkan.
         </p>
       </div>
 
@@ -62,7 +65,7 @@ export default function CatSetupView({
           </div>
           <button
             onClick={() => startExam('tantang')}
-            className={`px-4 py-2 rounded-md text-sm font-semibold transition-colors shrink-0 ${c.primaryBtn}`}
+            className={`min-h-11 px-4 py-2 rounded-md text-sm font-semibold transition-colors shrink-0 ${c.primaryBtn}`}
           >
             Mulai Tantangan
           </button>
@@ -83,21 +86,42 @@ export default function CatSetupView({
           <div className="flex gap-2 shrink-0">
             <button
               onClick={onResumeDraft}
-              className={`px-4 py-2 rounded-md text-sm font-semibold transition-colors ${c.primaryBtn}`}
+              className={`min-h-11 px-4 py-2 rounded-md text-sm font-semibold transition-colors ${c.primaryBtn}`}
             >
               Lanjutkan Ujian
             </button>
-            <button
-              onClick={onDiscardDraft}
-              className={`px-4 py-2 rounded-md border text-sm font-semibold transition-colors ${c.surfaceSub}`}
-            >
-              Buang
-            </button>
+            {confirmDiscard ? (
+              <>
+                <button
+                  onClick={() => {
+                    setConfirmDiscard(false);
+                    onDiscardDraft?.();
+                  }}
+                  className="min-h-11 px-4 py-2 rounded-md border border-[#991B1B]/50 text-sm font-semibold text-[#991B1B] transition-colors hover:bg-[#991B1B]/10 dark:border-[#F87171]/50 dark:text-[#F87171]"
+                >
+                  Ya, Buang Sesi
+                </button>
+                <button
+                  onClick={() => setConfirmDiscard(false)}
+                  className={`min-h-11 px-4 py-2 rounded-md border text-sm font-semibold transition-colors ${c.surfaceSub}`}
+                >
+                  Batal
+                </button>
+              </>
+            ) : (
+              <button
+                onClick={() => setConfirmDiscard(true)}
+                aria-label={`Buang sesi belum selesai ${draftSummary.title}`}
+                className={`min-h-11 px-4 py-2 rounded-md border text-sm font-semibold transition-colors ${c.surfaceSub}`}
+              >
+                Buang
+              </button>
+            )}
           </div>
         </div>
       )}
 
-      {/* --- Simulasi penuh: dua paket hero --- */}
+      {/* --- Simulasi penuh: lima paket hero --- */}
       <section className="space-y-4">
         <div>
           <h2 className="text-base font-bold tracking-tight">Simulasi Penuh</h2>
@@ -120,7 +144,17 @@ export default function CatSetupView({
             {
               mode: 'paket3' as ExamMode,
               title: 'Paket 3',
-              desc: 'Paket ketiga, soal baru semua. Simulasi terakhir sebelum hari-H.',
+              desc: 'Paket ketiga, soal baru semua. Jaga ritme di tengah persiapan.',
+            },
+            {
+              mode: 'paket4' as ExamMode,
+              title: 'Paket 4',
+              desc: 'Soal baru dengan opsi seimbang — tidak bisa ditebak dari panjang jawaban.',
+            },
+            {
+              mode: 'paket5' as ExamMode,
+              title: 'Paket 5',
+              desc: 'Paket kelima, konteks lapangan & krisis. Simulasi terakhir sebelum hari-H.',
             },
           ].map((pack) => (
             <div
@@ -149,7 +183,7 @@ export default function CatSetupView({
       <section className="space-y-4">
         <div>
           <h2 className="text-base font-bold tracking-tight">Drill per Subtes</h2>
-          <p className={`text-sm mt-0.5 ${c.muted}`}>Soal acak dari bank 330, fokus satu subtes.</p>
+          <p className={`text-sm mt-0.5 ${c.muted}`}>Soal acak dari bank 550, fokus satu subtes.</p>
         </div>
         <div className="grid sm:grid-cols-3 gap-3">
           {[
@@ -190,7 +224,7 @@ export default function CatSetupView({
               mode: 'acak' as ExamMode,
               title: 'Paket Acak 110 Soal',
               meta: `110 soal teracak · ${fullMinutes} menit`,
-              desc: 'Dari bank 330 soal, urutan tidak berkelompok per subtes.',
+              desc: 'Dari bank 550 soal, urutan tidak berkelompok per subtes.',
             },
             {
               mode: 'wrongbook' as ExamMode,

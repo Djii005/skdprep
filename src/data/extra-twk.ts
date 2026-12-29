@@ -14,7 +14,7 @@ export const TWK_EXTRA: Question[] = [
     options: [
       'Memprioritaskan produk dalam negeri sesuai ketentuan pengadaan barang/jasa pemerintah setelah memastikan spesifikasi dan kewajaran harganya.',
       'Memilih produk impor karena merek luar negeri selalu lebih bergengsi di mata tamu instansi.',
-      'Membeli produk dalam negeri tanpa memeriksa spesifikasi dan harga karena yang penting buatan Indonesia.',
+      'Membeli produk dalam negeri tanpa memeriksa spesifikasi, kewajaran harga, maupun kebutuhan riil instansi karena yang penting buatan Indonesia.',
       'Membagi pembelian sama rata antara produk lokal dan impor agar tidak ada pihak yang kecewa.',
       'Menunda pengadaan sampai produk impor memberikan diskon besar.',
     ],
@@ -29,7 +29,7 @@ export const TWK_EXTRA: Question[] = [
     question:
       'Seorang ASN asal Jawa dimutasi ke kabupaten di Papua yang bahasa dan adat istiadatnya sangat berbeda. Pada bulan pertama, ia kesulitan memahami sebagian warga yang datang ke loket pelayanan. Tindakan paling tepat adalah...',
     options: [
-      'Meminta warga menyesuaikan diri sepenuhnya dengan cara komunikasi di daerah asal ASN tersebut.',
+      'Meminta warga menyesuaikan diri sepenuhnya dengan cara komunikasi daerah asal ASN tersebut tanpa pendampingan atau penyesuaian apa pun.',
       'Mengajukan permohonan mutasi kembali karena perbedaan budaya dianggap menghambat karier.',
       'Hanya melayani warga yang mampu berbahasa Indonesia dengan lancar agar antrean cepat selesai.',
       'Mempelajari bahasa dan adat setempat, meminta pendampingan rekan lokal, serta melayani semua warga tanpa stereotip.',
@@ -46,7 +46,7 @@ export const TWK_EXTRA: Question[] = [
     question:
       'Sumpah Pemuda 28 Oktober 1928 menegaskan satu tanah air, satu bangsa, dan satu bahasa persatuan. Penerapan semangat tersebut yang paling relevan dalam pelayanan publik masa kini adalah...',
     options: [
-      'Menghapus seluruh bahasa daerah dari ruang publik agar persatuan semakin kuat.',
+      'Menghapus seluruh bahasa daerah dari ruang publik dan dokumen resmi agar persatuan bangsa semakin kuat dan seragam di seluruh Indonesia.',
       'Menggunakan bahasa Indonesia sebagai bahasa resmi pelayanan sambil tetap menghargai bahasa dan budaya daerah warga.',
       'Mengutamakan putra daerah asal pejabat dalam setiap rekrutmen pegawai.',
       'Menyeragamkan pakaian adat seluruh Indonesia menjadi satu model nasional.',
@@ -63,7 +63,7 @@ export const TWK_EXTRA: Question[] = [
     question:
       'Seorang peneliti Indonesia yang berkarier di luar negeri memiliki keahlian langka di bidang ketahanan pangan. Pemerintah ingin agar keahliannya bermanfaat bagi bangsa. Pendekatan yang paling tepat adalah...',
     options: [
-      'Melarang peneliti Indonesia bekerja di luar negeri agar ilmunya tidak dimanfaatkan negara lain.',
+      'Melarang peneliti Indonesia bekerja di luar negeri dalam jangka panjang agar ilmunya tidak dimanfaatkan negara lain untuk kepentingan apa pun.',
       'Menarik pulang secara paksa tanpa memperhatikan kontrak dan kesejahteraan peneliti.',
       'Menganggap peneliti yang tinggal di luar negeri tidak lagi memiliki nasionalisme.',
       'Membiarkan peneliti berkarya di luar negeri tanpa membangun jejaring apa pun dengan Indonesia.',
@@ -81,7 +81,7 @@ export const TWK_EXTRA: Question[] = [
       'Di sebuah kantor dengan pegawai dari berbagai suku, rapat resmi sering diselingi percakapan bahasa daerah tertentu yang tidak dipahami pegawai lain sehingga sebagian merasa tersisih dari informasi penting. Sikap yang paling tepat adalah...',
     options: [
       'Melarang pegawai menggunakan bahasa daerah dalam situasi apa pun di lingkungan kantor.',
-      'Membiarkan kebiasaan itu karena bahasa daerah adalah hak pribadi setiap pegawai.',
+      'Membiarkan kebiasaan itu karena bahasa daerah adalah hak pribadi setiap pegawai yang tidak boleh dibatasi dalam situasi apa pun, termasuk rapat resmi.',
       'Memisahkan ruangan kerja berdasarkan asal suku agar komunikasi lebih lancar.',
       'Menggunakan bahasa Indonesia dalam forum resmi dan penyampaian informasi penting, sambil tetap menghormati bahasa daerah dalam percakapan informal.',
       'Mewajibkan semua pegawai mempelajari bahasa daerah kelompok mayoritas di kantor.',
@@ -102,7 +102,7 @@ export const TWK_EXTRA: Question[] = [
       'Mengikuti arahan atasan sambil menyimpan bukti percakapan dan data asli sebagai perlindungan hukum apabila kelak terjadi audit.',
       'Menolak dengan tegas di hadapan seluruh rekan kerja agar praktik manipulasi data tidak lagi dianggap wajar di lingkungan kantor.',
       'Menyampaikan penolakan secara sopan dengan menyajikan data riil serta menawarkan analisis kendala dan rencana perbaikan kinerja untuk dicantumkan dalam laporan.',
-      'Meminta rekan lain yang lebih senior untuk menyusun dan menandatangani laporan revisi tersebut agar Bima tidak menanggung risiko sendiri.',
+      'Meminta rekan lain yang lebih senior untuk menyusun dan menandatangani laporan revisi tersebut agar Bima tidak menanggung risiko dan konsekuensinya sendiri.',
       'Menyesuaikan angka capaian secara moderat agar tidak terlalu jauh dari realitas sekaligus tetap menjaga nama baik pimpinan.',
     ],
     correct: 2,
@@ -116,8 +116,8 @@ export const TWK_EXTRA: Question[] = [
     question:
       'Sari ditunjuk sebagai ketua panitia seleksi penerimaan tenaga honorer administrasi di instansinya. Sehari sebelum pengumuman kelulusan, pamannya mengirim pesan dan meminta agar anak beliau, yaitu sepupu Sari, diloloskan meskipun nilainya berada di bawah ambang batas, dengan alasan keluarga paman dahulu turut membantu biaya kuliah Sari. Langkah yang paling mencerminkan integritas ASN adalah...',
     options: [
-      'Menyatakan konflik kepentingan secara tertulis, tidak ikut menilai atau menetapkan berkas sepupunya, menyerahkan keputusan kepada panitia lain berdasarkan peringkat nilai objektif, serta menjelaskan kepada paman secara santun bahwa seleksi wajib bebas dari konflik kepentingan.',
-      'Mengundurkan diri secara mendadak dari kepanitiaan sehari sebelum pengumuman tanpa menyerahkan berita acara agar terhindar dari beban moral keluarga.',
+      'Menyatakan konflik kepentingan secara tertulis, tidak ikut menilai berkas sepupunya, menyerahkan keputusan kepada panitia lain berdasarkan peringkat objektif, dan menjelaskan hal itu secara santun kepada paman.',
+      'Mengundurkan diri secara mendadak dari kepanitiaan sehari sebelum pengumuman tanpa menyerahkan berita acara maupun penjelasan resmi kepada panitia lain yang mengambil alih keputusan pada saat terakhir, agar terhindar dari beban moral keluarga.',
       'Menambahkan sedikit nilai wawancara pada berkas sepupunya mengingat kontribusi keluarga di masa lalu sangat besar bagi pendidikan Sari.',
       'Meloloskan sepupunya dengan syarat yang bersangkutan bersedia ditempatkan pada unit kerja terpencil yang minim peminat.',
       'Meminta anggota panitia lain mengambil keputusan akhir atas berkas sepupunya tanpa mengungkapkan adanya hubungan kekerabatan.',
@@ -150,7 +150,7 @@ export const TWK_EXTRA: Question[] = [
     question:
       'Ratna bekerja di loket pelayanan perizinan masyarakat. Tanpa sengaja ia mengetahui rekan seniornya, Hendra, kerap meminta biaya tambahan di luar tarif resmi kepada pemohon dengan janji pengurusan berkas dipercepat. Hendra cukup disegani di kantor dan pernah mengingatkan Ratna agar tidak mencampuri urusan meja kerja orang lain. Tindakan paling berintegritas yang harus dilakukan Ratna adalah...',
     options: [
-      'Mendiamkan kejadian tersebut selama Hendra tidak mengajaknya terlibat agar suasana kerja tetap harmonis dan terhindar dari konflik.',
+      'Mendiamkan kejadian tersebut selama Hendra tidak mengajaknya terlibat agar suasana kerja tetap harmonis, terhindar dari konflik, dan hubungan dengan senior tetap baik.',
       'Mengumpulkan fakta atau bukti yang objektif lalu melaporkannya melalui saluran pengaduan internal yang resmi dan rahasia sesuai prosedur instansi.',
       'Merekam aksi tersebut lalu langsung mengunggahnya ke media sosial agar masyarakat segera mengetahui adanya praktik curang di kantornya.',
       'Menegur Hendra secara keras di ruang layanan publik di hadapan para pemohon agar ia merasa jera dan segera mengembalikan uang tersebut.',
@@ -224,7 +224,7 @@ export const TWK_EXTRA: Question[] = [
       'Pelaksanaan tugas intelijen resmi Komponen Utama untuk mendeteksi dan menindak pelaku penyebaran informasi palsu di ruang digital.',
       'Penerapan kewajiban warga negara mengikuti pendidikan kewarganegaraan formal sebelum diizinkan menggunakan media sosial secara terbuka.',
       'Bentuk mobilisasi parsial Komponen Pendukung yang dilakukan secara spontan tanpa memerlukan koordinasi dengan instansi pemerintah terkait.',
-      'Tindakan pribadi untuk menghindari sanksi disiplin pegawai sehingga tidak berhubungan dengan pengelolaan sumber daya nasional untuk pertahanan negara.',
+      'Tindakan pribadi semata untuk menghindari sanksi disiplin pegawai sehingga tidak berhubungan dengan pengelolaan sumber daya nasional untuk pertahanan negara maupun ketahanan nasional.',
     ],
     correct: 0,
     explanation:
@@ -241,7 +241,7 @@ export const TWK_EXTRA: Question[] = [
       'ASN dilarang mengikuti seleksi Komponen Cadangan karena status kepegawaiannya secara otomatis menetapkan mereka sebagai bagian dari Komponen Utama.',
       'Pengabdian sesuai profesi hanya diakui sebagai Bela Negara apabila warga negara telah menyelesaikan masa pengabdian sebagai anggota Komponen Cadangan.',
       'Keikutsertaan dalam Komponen Cadangan bersifat sukarela, sedangkan ASN yang tidak bergabung tetap dapat menjalankan Bela Negara melalui pengabdian sesuai profesi.',
-      'Status sebagai anggota Komponen Cadangan hanya diperuntukkan bagi warga negara non-ASN karena pegawai negeri telah terikat pelatihan dasar kemiliteran wajib.',
+      'Status sebagai anggota Komponen Cadangan hanya diperuntukkan bagi warga negara non-ASN karena pegawai negeri telah terikat pelatihan dasar kemiliteran wajib sesuai ketentuan negara.',
     ],
     correct: 3,
     explanation:
@@ -273,7 +273,7 @@ export const TWK_EXTRA: Question[] = [
     question:
       'Sebuah dinas kependudukan di daerah multikultural menerapkan sistem antrean digital berbasis suara dalam bahasa Indonesia. Namun, sejumlah warga lanjut usia dari komunitas adat setempat kesulitan memahami instruksi tersebut, dan beberapa kelompok masyarakat meminta penyesuaian jam layanan saat hari besar keagamaan daerah berlangsung. Sebagai aparatur sipil negara yang mengamalkan prinsip Bhinneka Tunggal Ika, kebijakan paling tepat yang harus diambil kepala dinas adalah...',
     options: [
-      'Mewajibkan seluruh pemohon menggunakan layanan daring secara seragam tanpa pengecualian agar standar efisiensi nasional tetap terjaga.',
+      'Mewajibkan seluruh pemohon menggunakan layanan daring secara seragam tanpa pengecualian maupun pendampingan agar standar efisiensi nasional dan keseragaman prosedur tetap terjaga.',
       'Mengarahkan warga komunitas adat untuk mengurus dokumen hanya pada loket terpisah yang tidak terintegrasi dengan sistem utama dinas.',
       'Meminta warga setempat menyesuaikan diri sepenuhnya dengan jadwal dan bahasa layanan tanpa menyediakan alternatif pendampingan.',
       'Mengalihkan seluruh jam pelayanan utama hanya untuk melayani komunitas tertentu selama pekan perayaan keagamaan berlangsung.',
@@ -293,7 +293,7 @@ export const TWK_EXTRA: Question[] = [
       'Kebebasan menyampaikan pendapat dijamin konstitusi, tetapi pelaksanaannya wajib menghormati hak asasi orang lain serta mematuhi hukum dan ketertiban umum.',
       'Hak menyampaikan pendapat di muka umum bersifat mutlak sehingga segala bentuk gangguan lalu lintas harus dimaklumi demi menjaga demokrasi.',
       'Aparat berhak membubarkan setiap aksi unjuk rasa sejak awal karena kritik terhadap pemerintah bertentangan dengan kewajiban bela negara.',
-      'Mahasiswa seharusnya tidak memiliki hak untuk berpendapat sebelum memperoleh pekerjaan dan penghidupan yang layak sebagaimana Pasal 27 ayat (2).',
+      'Mahasiswa seharusnya tidak memiliki hak untuk berpendapat sebelum memperoleh pekerjaan dan penghidupan yang layak serta berpartisipasi penuh dalam pembangunan sebagaimana Pasal 27 ayat (2).',
       'Kewajiban mematuhi aturan lalu lintas hanya berlaku bagi aparat penegak hukum, sedangkan warga negara yang sedang berserikat dikecualikan.',
     ],
     correct: 0,

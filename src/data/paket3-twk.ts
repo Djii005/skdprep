@@ -31,7 +31,7 @@ export const PAKET3_TWK: Question[] = [
       'Bendera Merah Putih di halaman kantor tampak pudar dan robek di ujungnya setelah musim hujan. Tindakan pegawai yang paling mencerminkan nasionalisme adalah...',
     options: [
       'Menurunkan dan menggantinya dengan bendera layak, lalu memusnahkan yang rusak secara patut',
-      'Membiarkannya berkibar karena bendera lama dianggap lebih bersejarah dan sakral',
+      'Membiarkannya berkibar karena bendera lama dianggap lebih bersejarah dan sakral serta penuh kenangan',
       'Menjahit robekannya seadanya agar anggaran pengadaan bendera baru dapat dihemat',
       'Menurunkannya permanen dan mengganti tiang bendera dengan umbul-umbul instansi',
       'Melaporkan ke media sosial agar pimpinan merasa malu dan segera bertindak sendiri',
@@ -66,7 +66,7 @@ export const PAKET3_TWK: Question[] = [
     options: [
       'Menghapus muatan lokal karena sejarah daerah berpotensi menumbuhkan fanatisme sempit',
       'Mengaitkan peristiwa daerah dengan perjuangan nasional agar siswa melihat kesatuan bangsa',
-      'Menambah jam pelajaran sejarah daerah dan mengurangi porsi sejarah nasional di sekolah',
+      'Menambah jam pelajaran sejarah daerah dan mengurangi porsi sejarah nasional di sekolah dasar',
       'Membiarkan kurikulum apa adanya karena otonomi daerah memberi kebebasan penuh mutlak',
       'Mengganti sejarah daerah dengan biografi tokoh nasional yang berasal dari daerah lain',
     ],
@@ -101,7 +101,7 @@ export const PAKET3_TWK: Question[] = [
       'Menerima tawaran karena karier atlet singkat dan negara tidak boleh menghalanginya',
       'Menolak semua kompetisi internasional agar tidak tergoda tawaran negara lain lagi',
       'Meminta bayaran disamakan persis dengan tawaran asing sebagai syarat tetap membela',
-      'Pindah membela negara lain diam-diam tanpa memberi tahu federasi dan publik Indonesia',
+      'Pindah membela negara lain diam-diam tanpa memberi tahu federasi dan publik Indonesia kepada siapa pun',
       'Menimbang kehormatan membela Merah Putih dan pembinaan yang telah ia terima selama ini',
     ],
     correct: 4,
@@ -185,7 +185,7 @@ export const PAKET3_TWK: Question[] = [
       'Vendor pelatihan menawarkan fasilitas hotel bintang lima gratis untuk keluarga Anda selama Anda mengikuti pelatihannya. Respons yang paling berintegritas adalah...',
     options: [
       'Menerima fasilitas karena pelatihan tetap Anda ikuti dengan serius dan tuntas',
-      'Menerima untuk diri sendiri saja dan menolak fasilitas bagi anggota keluarga Anda',
+      'Menerima untuk diri sendiri saja dan menolak fasilitas bagi anggota keluarga Anda sendiri',
       'Menerima lalu melaporkan nilainya ke unit pengendali gratifikasi setelah pulang',
       'Meminta vendor mengganti fasilitas hotel dengan uang tunai yang lebih fleksibel',
       'Menolak fasilitas di luar ketentuan dan mengikuti pelatihan sesuai hak yang diatur',
@@ -237,7 +237,7 @@ export const PAKET3_TWK: Question[] = [
       'Setelah lulus pendidikan kedokteran dengan predikat terbaik, Bima menerima tawaran bekerja di rumah sakit swasta bergaji tinggi di kota kelahirannya. Di waktu yang sama, ia lulus seleksi penugasan pemerintah ke kecamatan pedalaman yang masih kekurangan tenaga medis serta terbatas akses transportasinya. Bima memilih berangkat menjalankan penugasan tersebut meski harus menunda rencana pribadinya bersama keluarga. Tindakan Bima tersebut merupakan perwujudan nilai bela negara dalam bentuk ...',
     options: [
       'rela berkorban dengan mendahulukan kepentingan bangsa di atas kenyamanan pribadi',
-      'cinta tanah air dengan memperkenalkan kebudayaan daerah pedalaman ke masyarakat luas',
+      'cinta tanah air dengan memperkenalkan kebudayaan daerah pedalaman ke masyarakat',
       'kemampuan awal bela negara melalui penguasaan teknik bertahan hidup di wilayah terpencil',
       'sadar berbangsa dan bernegara dengan menuntut percepatan pembangunan jalan ke lokasi tugas',
       'setia pada Pancasila dengan menyamakan tarif layanan kesehatan antara kota dan pedalaman',
@@ -257,7 +257,7 @@ export const PAKET3_TWK: Question[] = [
       'cinta tanah air dengan membatasi ekspor pakaian jadi hanya ke negara sahabat terdekat saja',
       'kemampuan awal bela negara melalui penguasaan perangkat akuntansi modern berbasis komputer',
       'sadar berbangsa dan bernegara melalui kepatuhan memenuhi kewajiban fiskal warga negara',
-      'setia pada Pancasila dengan menyalurkan seluruh zakat usaha langsung melalui kantor pajak',
+      'setia pada Pancasila dengan menyalurkan seluruh zakat usaha melalui kantor pajak',
     ],
     correct: 3,
     explanation:
@@ -304,7 +304,7 @@ export const PAKET3_TWK: Question[] = [
     question:
       'Fajar merupakan insinyur sipil yang mengawasi pembangunan jembatan penghubung antardesa. Menjelang peresmian yang dikejar jadwal seremonial, pihak pelaksana mengusulkan pengurangan ketebalan tulangan beton agar pengerjaan selesai lebih cepat serta menghemat anggaran. Fajar menolak usulan tersebut dan menerbitkan rekomendasi perbaikan teknis demi keselamatan warga serta ketahanan jangka panjang aset daerah. Tindakan Fajar merupakan wujud keikutsertaan dalam upaya bela negara melalui ...',
     options: [
-      'pelatihan dasar kemiliteran wajib bagi seluruh tenaga ahli konstruksi daerah',
+      'pelatihan dasar kemiliteran wajib bagi seluruh tenaga ahli konstruksi',
       'pendidikan kewarganegaraan formal melalui seminar rutin di kantor dinas teknis',
       'pengabdian sesuai profesi demi menjaga keselamatan warga dan ketahanan aset',
       'kerja sama militer antardaerah dalam mengawasi mutu setiap proyek jalan desa',
@@ -324,7 +324,7 @@ export const PAKET3_TWK: Question[] = [
     options: [
       'Mendukung larangan tersebut demi menjaga ketenangan warga mayoritas di lingkungan itu',
       'Meminta warga minoritas beribadah di rumah saja agar tidak menimbulkan gesekan sosial',
-      'Menunda izin tanpa batas waktu sampai seluruh warga menyatakan persetujuan tertulis',
+      'Menunda izin tanpa batas waktu sampai seluruh warga menyatakan persetujuan',
       'Menjamin kebebasan beragama dan memproses izin sesuai ketentuan yang berlaku adil',
       'Memindahkan lokasi rumah ibadah ke daerah lain yang mayoritasnya seagama dengan mereka',
     ],

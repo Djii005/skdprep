@@ -7,7 +7,7 @@ Tujuannya sederhana: menyediakan tempat latihan dan evaluasi yang rapi, nyaman d
 ## Apa saja yang ada di SKDPrep?
 
 ### 1. Simulasi CAT Penuh
-- **3 paket simulasi penuh** (total 330 soal HOTS) yang mencakup **TWK, TIU, dan TKP**.
+- **5 paket simulasi penuh** (total 550 soal HOTS) yang mencakup **TWK, TIU, dan TKP**.
 - Menggunakan format 110 soal dengan waktu 100 menit (serta opsi 130 menit untuk disabilitas sensorik netra) dan urutan subtes sesuai ujian resmi.
 - Hasil langsung dibandingkan dengan **ambang batas (passing grade)** berdasarkan formasi yang dipilih.
 - Dilengkapi papan coretan (scratchpad) di layar ujian dan penyimpanan otomatis agar progres tidak hilang.
@@ -20,8 +20,8 @@ Tujuannya sederhana: menyediakan tempat latihan dan evaluasi yang rapi, nyaman d
 - **Tantang Teman 1v1**, berbagi tautan agar teman mengerjakan 15 soal yang sama persis lalu membandingkan hasilnya.
 
 ### 3. Materi, Strategi & Glosarium
-- Ringkasan materi untuk **21 subtopik** resmi, dilengkapi bagian **Trik & Jebakan** yang sering muncul di soal.
-- **Glosarium** berisi 106 istilah penting beserta mode kartu kilat untuk hafalan cepat.
+- Ringkasan materi untuk **21 subtopik** resmi, dilengkapi **langkah pengerjaan**, **contoh soal terbahas**, serta bagian **Trik & Jebakan** yang sering muncul di soal.
+- **Glosarium** berisi 176 istilah penting beserta mode kartu kilat untuk hafalan cepat.
 - Panduan **strategi manajemen waktu** saat menghadapi CAT.
 
 ### 4. Evaluasi & Analisis Kelemahan
@@ -36,3 +36,19 @@ Tujuannya sederhana: menyediakan tempat latihan dan evaluasi yang rapi, nyaman d
 ---
 
 Dibuat oleh **Surya** ([@Djii005](https://github.com/Djii005)). Semoga membantu teman-teman pejuang ASN mempersiapkan SKD dengan lebih terarah.
+
+---
+
+## Menjalankan secara lokal
+
+```bash
+npm install
+npm run dev
+```
+
+Build produksi: `npm run build`. Supabase bersifat opsional — tanpa
+`VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` (lihat `.env.example`)
+aplikasi berjalan 100% lokal sebagai tamu. Di Cloudflare, kedua variabel
+itu diatur di dashboard environment variables, bukan di repo.
+
+Catatan perbaikan terbaru: [docs/FIXES-2026-12-29.md](docs/FIXES-2026-12-29.md).

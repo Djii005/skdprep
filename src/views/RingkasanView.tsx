@@ -115,7 +115,31 @@ export default function RingkasanView({
     0,
   );
   const dailyMax = dailyQuestions.length * 5;
+  // Ringkasan berjalan Soal Harian: "benar" = poin penuh (TWK/TIU tepat,
+  // TKP bernilai 5). TKP di bawah 5 bukan "salah", tapi kurang optimal.
+  const dailyBenar = dailyQuestions.filter(
+    (q) => dailyAnswers[q.id] !== undefined && dailyEarned(q, dailyAnswers[q.id]) === 5,
+  ).length;
+  const dailySalah = dailyQuestions.filter(
+    (q) =>
+      q.category !== 'TKP' &&
+      dailyAnswers[q.id] !== undefined &&
+      dailyEarned(q, dailyAnswers[q.id]) !== 5,
+  ).length;
+  const dailyKurangOptimal = dailyQuestions.filter(
+    (q) =>
+      q.category === 'TKP' &&
+      dailyAnswers[q.id] !== undefined &&
+      dailyEarned(q, dailyAnswers[q.id]) !== 5,
+  ).length;
+  const dailySisa = dailyQuestions.length - dailyAnswered;
   const currentDaily = dailyQuestions[dailyIdx];
+  const currentDailyChosen = currentDaily ? dailyAnswers[currentDaily.id] : undefined;
+  const currentDailyEarned = currentDaily
+    ? dailyEarned(currentDaily, currentDailyChosen)
+    : 0;
+  const currentDailyBestIdx =
+    currentDaily?.category === 'TKP' ? (currentDaily.scores?.indexOf(5) ?? -1) : -1;
 
   const answerDaily = (qId: string, idx: number) => {
     const next = { ...dailyAnswers, [qId]: idx };
@@ -235,22 +259,57 @@ export default function RingkasanView({
             <div className={`text-[11px] font-semibold uppercase tracking-wider ${c.muted}`}>
               Soal harian · {dailyQuestions.length} soal · ganti tiap tengah malam
             </div>
-            <h2 className="font-bold text-base mt-0.5 inline-flex items-center gap-2">
+            <h2 className="font-bold text-base mt-0.5 inline-flex flex-wrap items-center gap-x-2 gap-y-1">
               Latihan Hari Ini
-              {streak > 0 && (
+              {streak > 0 ? (
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-[#B45309] dark:text-[#F59E0B]">
-                  <Flame className="w-4 h-4" /> {streak} hari beruntun
+                  <Flame className="w-4 h-4" aria-hidden="true" /> Streak: {streak} hari beruntun
+                  {!dailyDone && (
+                    <span className={`font-medium ${c.muted}`}>
+                      · sisa {dailySisa} soal lagi hari ini
+                    </span>
+                  )}
+                </span>
+              ) : (
+                <span className={`inline-flex items-center gap-1 text-xs font-medium ${c.muted}`}>
+                  <Flame className="w-4 h-4 opacity-40" aria-hidden="true" /> Streak: 0 hari
+                  {dailyDone
+                    ? ' — soal hari ini sudah selesai'
+                    : ` — selesaikan ${dailyQuestions.length} soal hari ini untuk mulai (sisa ${dailySisa} soal)`}
                 </span>
               )}
             </h2>
           </div>
-          <div className={`text-xs font-medium tabular-nums ${c.muted}`}>
-            {dailyAnswered}/{dailyQuestions.length} terjawab
-            {dailyDone && (
-              <span className="ml-2 font-bold text-[#14533C] dark:text-[#34D399]">
-                Selesai · {dailyPoints}/{dailyMax} poin
+          <div className="text-xs font-medium tabular-nums sm:text-right" aria-live="polite">
+            <div className={c.muted}>
+              {dailyAnswered}/{dailyQuestions.length} terjawab
+              {dailyDone && (
+                <span className="ml-2 font-bold text-[#14533C] dark:text-[#34D399]">
+                  Selesai hari ini
+                </span>
+              )}
+            </div>
+            <div className="mt-0.5">
+              <span className="font-bold text-[#14533C] dark:text-[#34D399]">
+                Benar: {dailyBenar}
               </span>
-            )}
+              {' · '}
+              <span className="font-bold text-[#991B1B] dark:text-[#F87171]">
+                Salah: {dailySalah}
+              </span>
+              {dailyKurangOptimal > 0 && (
+                <>
+                  {' · '}
+                  <span className="font-bold text-[#B45309] dark:text-[#F59E0B]">
+                    Kurang optimal: {dailyKurangOptimal}
+                  </span>
+                </>
+              )}
+              {' · '}
+              <span className="font-bold">
+                Skor: {dailyPoints}/{dailyMax}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -346,13 +405,41 @@ export default function RingkasanView({
                 );
               })}
             </div>
-            {dailyAnswers[currentDaily.id] !== undefined && (
-              <div className={`border rounded-md p-3 text-xs leading-relaxed ${c.surfaceSub}`}>
-                <span className="font-bold">Pembahasan: </span>
-                <span className={c.muted}>{currentDaily.explanation}</span>
-              </div>
+            {currentDailyChosen !== undefined && (
+              <>
+                <div
+                  aria-live="polite"
+                  className={`rounded-md border p-3 text-sm font-bold ${
+                    currentDailyEarned === 5
+                      ? 'border-[#14533C] bg-[#14533C]/10 text-[#14533C] dark:border-[#34D399] dark:bg-[#34D399]/10 dark:text-[#34D399]'
+                      : currentDaily.category === 'TKP'
+                        ? 'border-[#B45309] bg-[#B45309]/10 text-[#B45309] dark:border-[#F59E0B] dark:bg-[#F59E0B]/10 dark:text-[#F59E0B]'
+                        : 'border-[#991B1B] bg-[#991B1B]/10 text-[#991B1B] dark:border-[#F87171] dark:bg-[#F87171]/10 dark:text-[#F87171]'
+                  }`}
+                >
+                  {currentDaily.category === 'TKP'
+                    ? currentDailyEarned === 5
+                      ? '✓ Benar — poin kamu: 5/5, ini jawaban terbaik.'
+                      : `Poin kamu: ${currentDailyEarned}/5 — kurang optimal${
+                          currentDailyBestIdx >= 0
+                            ? `, jawaban terbaik adalah ${String.fromCharCode(65 + currentDailyBestIdx)} (5 poin)`
+                            : ', jawaban terbaik bernilai 5 poin'
+                        }.`
+                    : currentDailyEarned === 5
+                      ? '✓ Benar — poin 5/5.'
+                      : `✗ Salah — kunci: ${
+                          currentDaily.correct !== undefined
+                            ? String.fromCharCode(65 + currentDaily.correct)
+                            : '?'
+                        } · poin 0/5.`}
+                </div>
+                <div className={`border rounded-md p-3 text-xs leading-relaxed ${c.surfaceSub}`}>
+                  <span className="font-bold">Pembahasan: </span>
+                  <span className={c.muted}>{currentDaily.explanation}</span>
+                </div>
+              </>
             )}
-            <div className="flex items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1">
               <button
                 onClick={() => setDailyIdx((i) => Math.max(0, i - 1))}
                 disabled={dailyIdx === 0}
@@ -360,20 +447,25 @@ export default function RingkasanView({
               >
                 <ChevronLeft className="w-3.5 h-3.5" /> Sebelumnya
               </button>
-              <div className="flex items-center gap-1.5">
+              <div className="order-3 flex w-full items-center justify-center gap-0.5 sm:order-none sm:w-auto">
                 {dailyQuestions.map((q, i) => (
                   <button
                     key={q.id}
                     onClick={() => setDailyIdx(i)}
                     aria-label={`Soal harian ${i + 1}`}
-                    className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                      i === dailyIdx
-                        ? 'bg-[#14533C] dark:bg-[#34D399]'
-                        : dailyAnswers[q.id] !== undefined
-                          ? 'bg-[#14533C]/50 dark:bg-[#34D399]/50'
-                          : 'bg-black/20 dark:bg-white/20'
-                    }`}
-                  />
+                    className="grid h-8 w-8 place-items-center rounded-full"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                        i === dailyIdx
+                          ? 'bg-[#14533C] dark:bg-[#34D399]'
+                          : dailyAnswers[q.id] !== undefined
+                            ? 'bg-[#14533C]/50 dark:bg-[#34D399]/50'
+                            : 'bg-black/20 dark:bg-white/20'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
               {dailyDone ? (
@@ -481,19 +573,29 @@ export default function RingkasanView({
               >
                 Ulangi Soal Salah ({wrongCount})
               </button>
+              <p className={`mt-2 text-xs leading-relaxed ${c.muted}`}>
+                Antrean terisi dari soal yang dijawab salah/kurang optimal di ujian; soal kosong
+                tidak masuk antrean.
+              </p>
             </>
           ) : (
             <>
               <p className={`text-sm leading-relaxed ${c.muted}`}>
-                Antrean kosong. Soal yang kamu jawab salah saat simulasi atau drill akan terkumpul
-                di sini untuk diulang — untuk sekarang, pertahankan bersihnya.
+                Antrean kosong. Soal yang kamu jawab salah atau kurang optimal saat ujian
+                (simulasi/drill) akan terkumpul di sini untuk diulang — untuk sekarang,
+                pertahankan bersihnya.
               </p>
               <button
                 disabled
+                aria-describedby="wrongbook-helper"
                 className={`mt-4 min-h-11 cursor-not-allowed rounded-md px-4 text-sm font-medium opacity-40 ${c.primaryBtn}`}
               >
                 Ulangi Soal Salah (0)
               </button>
+              <p id="wrongbook-helper" className={`mt-2 text-xs leading-relaxed ${c.muted}`}>
+                Tombol ini aktif setelah ada soal yang masuk antrean. Soal yang kosong/tidak
+                dijawab tidak masuk antrean — hanya yang dijawab salah atau kurang optimal.
+              </p>
             </>
           )}
 

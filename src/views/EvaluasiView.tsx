@@ -46,8 +46,46 @@ interface EvaluasiViewProps {
   syncLabel: string;
 }
 
+/**
+ * Tanggal percobaan lokal sudah terformat id-ID ("29 Des 2026, 09.11"),
+ * tetapi hasil pull dari cloud berupa string ISO ("2026-12-29T02:11:11.765Z").
+ * Format ulang yang ISO agar tidak tampil mentah; selain itu kembalikan apa adanya.
+ */
+function formatAttemptDate(date: string): string {
+  if (!date.includes('T')) return date;
+  const parsed = new Date(date);
+  if (Number.isNaN(parsed.getTime())) return date;
+  return parsed.toLocaleString('id-ID', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+/** Versi pendek untuk sumbu grafik tren, mis. "29 Des". */
+function formatAttemptDateShort(date: string): string {
+  if (date.includes('T')) {
+    const parsed = new Date(date);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+    }
+  }
+  // Format lokal "29 Des 2026, 09.11" -> cukup bagian tanggalnya.
+  const beforeComma = date.split(',')[0].trim();
+  return beforeComma.length > 12 ? beforeComma.slice(0, 12) : beforeComma;
+}
+
 /** Radar SVG akurasi per sub-materi; label hanya 3 terlemah agar terbaca. */
-function WeaknessRadar({ data }: { data: SubtopicAccuracy[] }) {
+function WeaknessRadar({
+  data,
+  answeredByKey,
+}: {
+  data: SubtopicAccuracy[];
+  /** Jumlah soal terjawab per kunci "KATEGORI:sub-materi" (0 = belum dicoba). */
+  answeredByKey: Map<string, number>;
+}) {
   const size = 320;
   const center = size / 2;
   const radius = 104;
@@ -61,11 +99,14 @@ function WeaknessRadar({ data }: { data: SubtopicAccuracy[] }) {
   const weakestIdx = new Set(data.slice(0, 3).map((_, i) => i));
   return (
     <svg
-      viewBox={`0 0 ${size} ${size}`}
-      className="w-full max-w-[340px] mx-auto"
+      // viewBox diperluas ke kiri/kanan/atas/bawah agar label 3 terlemah
+      // di luar cincin 100% tidak terpotong tepi SVG.
+      viewBox={`-84 -22 ${size + 168} ${size + 44}`}
+      className="w-full max-w-[400px] mx-auto"
       role="img"
-      aria-label="Radar akurasi per sub-materi"
+      aria-label="Radar akurasi per sub-materi; rincian semua sub-materi ada di daftar di bawah radar"
     >
+      <title>Radar akurasi per sub-materi</title>
       {[25, 50, 75, 100].map((ring) => (
         <polygon
           key={ring}
@@ -96,7 +137,9 @@ function WeaknessRadar({ data }: { data: SubtopicAccuracy[] }) {
       />
       {data.map((s, i) => {
         const [x, y] = point(i, s.pct);
-        const [lx, ly] = point(i, 118);
+        const [lx, ly] = point(i, 116);
+        const unattempted = (answeredByKey.get(`${s.category}:${s.subtopic}`) ?? 0) === 0;
+        const shortName = s.subtopic.length > 18 ? `${s.subtopic.slice(0, 17)}…` : s.subtopic;
         return (
           <g key={s.subtopic}>
             <circle
@@ -109,7 +152,11 @@ function WeaknessRadar({ data }: { data: SubtopicAccuracy[] }) {
                   : 'fill-[#14533C] dark:fill-[#34D399]'
               }
             >
-              <title>{`${s.subtopic} (${s.category}): ${s.pct}%`}</title>
+              <title>
+                {unattempted
+                  ? `${s.subtopic} (${s.category}): belum dicoba`
+                  : `${s.subtopic} (${s.category}): ${s.pct}%`}
+              </title>
             </circle>
             {weakestIdx.has(i) && (
               <text
@@ -118,7 +165,7 @@ function WeaknessRadar({ data }: { data: SubtopicAccuracy[] }) {
                 textAnchor={lx < center - 12 ? 'end' : lx > center + 12 ? 'start' : 'middle'}
                 className="fill-[#991B1B] dark:fill-[#F87171] text-[10px] font-semibold"
               >
-                {s.subtopic.length > 22 ? `${s.subtopic.slice(0, 21)}…` : s.subtopic} {s.pct}%
+                {shortName} {unattempted ? '· belum dicoba' : `${s.pct}%`}
               </text>
             )}
           </g>
@@ -200,7 +247,7 @@ function TrendChart({ points, pgTotal }: { points: TrendPoint[]; pgTotal: number
           rx="2"
           className="fill-[#14533C]/25 dark:fill-[#34D399]/25"
         >
-          <title>{`${pt.date} — ${pt.title}: ${pt.projTotal}/550`}</title>
+          <title>{`${formatAttemptDate(pt.date)} — ${pt.title}: ${pt.projTotal}/${pt.projectedMax}${pt.isPartial ? ' (parsial)' : ''}`}</title>
         </rect>
       ))}
       <polyline
@@ -218,7 +265,7 @@ function TrendChart({ points, pgTotal }: { points: TrendPoint[]; pgTotal: number
             r="4"
             className="fill-[#14533C] dark:fill-[#34D399]"
           >
-            <title>{`${pt.date} — ${pt.title}: ${pt.projTotal}/550`}</title>
+            <title>{`${formatAttemptDate(pt.date)} — ${pt.title}: ${pt.projTotal}/${pt.projectedMax}${pt.isPartial ? ' (parsial)' : ''}`}</title>
           </circle>
           <text
             x={x(i)}
@@ -234,7 +281,7 @@ function TrendChart({ points, pgTotal }: { points: TrendPoint[]; pgTotal: number
             textAnchor="middle"
             className="fill-current opacity-50 text-[9px]"
           >
-            {pt.date.length > 12 ? pt.date.slice(0, 12) : pt.date}
+            {formatAttemptDateShort(pt.date)}
           </text>
         </g>
       ))}
@@ -261,15 +308,60 @@ export default function EvaluasiView({
   const [shareMsg, setShareMsg] = useState('');
   const [copied, setCopied] = useState(false);
 
+  // Hitungan lokal dari details (tidak bergantung field diagnostics baru).
+  // Benar/Sempurna + Salah/Kurang optimal + Kosong selalu = total soal.
+  const details = activeAttempt?.details ?? [];
+  const totalSoal = details.length;
+  const benarCount = details.filter((d) => d.isPerfect).length;
+  const kosongCount = details.filter((d) => d.userAns === undefined).length;
+  const salahCount = totalSoal - benarCount - kosongCount;
+  const raguCount = details.filter((d) => d.isFlagged).length;
+  // TKP terjawab tapi 1-4 poin (kurang optimal) vs TKP kosong (0 poin) —
+  // diagnostics.tkpSuboptimalCount mencampur keduanya, jadi pisahkan di sini.
+  const tkpSuboptimalAnswered = details.filter(
+    (d) => d.question.category === 'TKP' && d.userAns !== undefined && !d.isPerfect,
+  ).length;
+  const tkpBlankCount = details.filter(
+    (d) => d.question.category === 'TKP' && d.userAns === undefined,
+  ).length;
+
+  // Kategori yang benar-benar ada di sesi ini. Mini TO/drill tidak memuat
+  // semua kategori, jadi proyeksinya parsial, bukan skala SKD penuh /550.
+  const presentCats = diagnostics
+    ? (['TWK', 'TIU', 'TKP'] as const).filter((cat) => diagnostics.catStats[cat].total > 0)
+    : [];
+  const missingCats = diagnostics
+    ? (['TWK', 'TIU', 'TKP'] as const).filter((cat) => diagnostics.catStats[cat].total === 0)
+    : [];
+  const isPartialProjection = missingCats.length > 0;
+  const projMax = presentCats.reduce((sum, cat) => sum + OFFICIAL_INFO.maxPerCat[cat], 0);
+
+  // Soal terjawab per sub-materi, untuk menandai "belum dicoba" (bukan 0% Kritis).
+  const answeredByCatSubtopic = new Map<string, number>();
+  const answeredBySubtopic = new Map<string, number>();
+  for (const d of details) {
+    if (d.userAns === undefined) continue;
+    const key = `${d.question.category}:${d.question.subtopic}`;
+    answeredByCatSubtopic.set(key, (answeredByCatSubtopic.get(key) ?? 0) + 1);
+    answeredBySubtopic.set(
+      d.question.subtopic,
+      (answeredBySubtopic.get(d.question.subtopic) ?? 0) + 1,
+    );
+  }
+
   const shareData: ShareCardData | null =
     activeAttempt && diagnostics
       ? {
-          title: activeAttempt.title,
-          dateLabel: activeAttempt.date,
+          title: isPartialProjection
+            ? `${activeAttempt.title} (proyeksi parsial, tanpa ${missingCats.join(', ')})`
+            : activeAttempt.title,
+          dateLabel: formatAttemptDate(activeAttempt.date),
           formasiLabel: formasiObj.label,
           passed: diagnostics.passedAll,
           projTotal: diagnostics.projTotal,
-          categories: (['TWK', 'TIU', 'TKP'] as const).map((cat) => ({
+          projMax,
+          isPartial: isPartialProjection,
+          categories: presentCats.map((cat) => ({
             label: cat,
             value: diagnostics.proj[cat],
             max: OFFICIAL_INFO.maxPerCat[cat],
@@ -346,18 +438,18 @@ export default function EvaluasiView({
           </p>
         </div>
         {history.length > 0 && (
-          <div className="flex items-center gap-2">
+          <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
             <select
               value={activeAttempt?.id || ''}
               onChange={(e) => {
                 setSelectedAttemptId(Number(e.target.value));
                 setReviewFilter('ALL');
               }}
-              className={`min-h-10 text-sm px-3 py-2 rounded-md border outline-none ${c.surface}`}
+              className={`min-h-11 min-w-0 flex-1 truncate text-sm px-3 py-2 rounded-md border outline-none sm:flex-none ${c.surface}`}
             >
               {history.map((h) => (
                 <option key={h.id} value={h.id}>
-                  {h.date} — {h.title} ({h.totalScore}/{h.totalMax})
+                  {formatAttemptDate(h.date)} — {h.title} ({h.totalScore}/{h.totalMax})
                 </option>
               ))}
             </select>
@@ -369,7 +461,7 @@ export default function EvaluasiView({
                   localStorage.removeItem(STORAGE.history);
                 } catch {}
               }}
-              className={`grid min-h-10 min-w-10 place-items-center rounded-md border text-[#991B1B] dark:text-[#F87171] ${c.surface}`}
+              className={`grid min-h-11 min-w-11 shrink-0 place-items-center rounded-md border text-[#991B1B] dark:text-[#F87171] ${c.surface}`}
               title="Hapus semua riwayat"
             >
               <Trash2 className="w-4 h-4" />
@@ -401,36 +493,76 @@ export default function EvaluasiView({
               <div className="space-y-1">
                 <div
                   className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${
-                    diagnostics.passedAll
-                      ? 'text-[#14533C] dark:text-[#34D399]'
-                      : 'text-[#991B1B] dark:text-[#F87171]'
+                    isPartialProjection
+                      ? 'text-[#92400E] dark:text-[#F59E0B]'
+                      : diagnostics.passedAll
+                        ? 'text-[#14533C] dark:text-[#34D399]'
+                        : 'text-[#991B1B] dark:text-[#F87171]'
                   }`}
                 >
-                  {diagnostics.passedAll ? (
+                  {!isPartialProjection && diagnostics.passedAll ? (
                     <ShieldCheck className="w-4 h-4" />
                   ) : (
                     <AlertTriangle className="w-4 h-4" />
                   )}
-                  {diagnostics.passedAll
-                    ? 'Lulus Ambang Batas (Proyeksi)'
-                    : 'Belum Lulus Ambang Batas (Proyeksi)'}
+                  {isPartialProjection
+                    ? 'Sesi Parsial — Bukan Vonis SKD Penuh'
+                    : diagnostics.passedAll
+                      ? 'Lulus Ambang Batas (Proyeksi)'
+                      : 'Belum Lulus Ambang Batas (Proyeksi)'}
                   <span className={`font-normal ${c.muted}`}>· Formasi {formasiObj.label}</span>
                 </div>
                 <h2 className="text-lg sm:text-xl font-bold">{activeAttempt.title}</h2>
                 <div className={`text-xs tabular-nums ${c.muted}`}>
-                  Skor mentah {activeAttempt.totalScore}/{activeAttempt.totalMax} · Total waktu{' '}
-                  {fmtDur(activeAttempt.totalTimeSec)}
+                  {formatAttemptDate(activeAttempt.date)} · Skor mentah {activeAttempt.totalScore}/
+                  {activeAttempt.totalMax} · Total waktu {fmtDur(activeAttempt.totalTimeSec)}
                 </div>
+                {/* Ringkasan jumlah benar/salah/kosong — angka yang dicari
+                    pengguna sejak menjawab soal pertama. */}
+                <div className="flex flex-wrap items-center gap-2 pt-1.5 text-xs font-semibold tabular-nums">
+                  <span className="rounded border border-[#14533C]/40 bg-[#14533C]/10 px-2.5 py-1 text-[#14533C] dark:border-[#34D399]/40 dark:bg-[#34D399]/10 dark:text-[#34D399]">
+                    Benar/Sempurna: {benarCount}
+                  </span>
+                  <span className="rounded border border-[#991B1B]/40 bg-[#991B1B]/10 px-2.5 py-1 text-[#991B1B] dark:border-[#F87171]/40 dark:bg-[#F87171]/10 dark:text-[#F87171]">
+                    Salah/Kurang optimal: {salahCount}
+                  </span>
+                  <span className={`rounded border px-2.5 py-1 ${c.surfaceSub}`}>
+                    Kosong: {kosongCount}
+                  </span>
+                  {raguCount > 0 && (
+                    <span className="rounded border border-[#B45309]/40 bg-[#B45309]/10 px-2.5 py-1 text-[#B45309] dark:border-[#F59E0B]/40 dark:bg-[#F59E0B]/10 dark:text-[#F59E0B]">
+                      Ragu-ragu: {raguCount}
+                    </span>
+                  )}
+                  <span className={`font-normal ${c.muted}`}>dari {totalSoal} soal</span>
+                </div>
+                {tkpSuboptimalAnswered > 0 && (
+                  <div className={`text-[11px] ${c.muted}`}>
+                    Salah/Kurang optimal termasuk {tkpSuboptimalAnswered} soal TKP bernilai 1–4 poin
+                    (bukan 5).
+                  </div>
+                )}
+                {isPartialProjection && (
+                  <div className={`text-[11px] ${c.muted}`}>
+                    Sesi ini tidak memuat {missingCats.join(', ')}, jadi vonis ambang batas di atas
+                    hanya untuk kategori yang dikerjakan — bukan vonis SKD penuh.
+                  </div>
+                )}
               </div>
 
               <div className="text-left md:text-right">
                 <div className={`text-[11px] font-semibold uppercase tracking-wider ${c.muted}`}>
-                  Proyeksi Skala 550
+                  {isPartialProjection
+                    ? `Proyeksi Parsial (tanpa ${missingCats.join(', ')})`
+                    : 'Proyeksi Skala 550'}
                 </div>
                 <div className="text-3xl font-bold tabular-nums leading-tight">
                   {diagnostics.projTotal}{' '}
-                  <span className={`text-sm font-normal ${c.muted}`}>/ 550</span>
+                  <span className={`text-sm font-normal ${c.muted}`}>/ {projMax}</span>
                 </div>
+                {isPartialProjection && (
+                  <div className={`text-[11px] ${c.muted}`}>Bukan proyeksi SKD penuh /550.</div>
+                )}
                 <div className="flex flex-wrap gap-2 mt-3 md:justify-end">
                   <button
                     onClick={handleShareImage}
@@ -452,7 +584,13 @@ export default function EvaluasiView({
                     <Award className="w-3.5 h-3.5" /> Unduh Sertifikat
                   </button>
                   <button
-                    onClick={() => window.print()}
+                    onClick={() => {
+                      // Area cetak (.print-area) sudah ada di bawah; beri umpan
+                      // balik dulu agar klik tidak terasa tanpa efek sebelum
+                      // dialog cetak bawaan browser muncul.
+                      setShareMsg('Menyiapkan cetakan pembahasan…');
+                      setTimeout(() => window.print(), 60);
+                    }}
                     className={`inline-flex min-h-10 items-center gap-1.5 px-2.5 py-2 rounded-md text-sm font-medium underline-offset-4 hover:underline ${c.muted}`}
                   >
                     <Printer className="w-3.5 h-3.5" /> Cetak Pembahasan
@@ -462,8 +600,16 @@ export default function EvaluasiView({
               </div>
             </div>
 
-            {/* Per-category Margins vs Passing Grade */}
-            <div className="grid sm:grid-cols-3 gap-4">
+            {/* Per-category Margins vs Passing Grade (kategori kosong disembunyikan) */}
+            <div
+              className={`grid gap-4 ${
+                presentCats.length === 1
+                  ? 'sm:grid-cols-1'
+                  : presentCats.length === 2
+                    ? 'sm:grid-cols-2'
+                    : 'sm:grid-cols-3'
+              }`}
+            >
               {(['TWK', 'TIU', 'TKP'] as const).map((cat) => {
                 const cs = diagnostics.catStats[cat];
                 if (cs.total === 0) return null;
@@ -520,34 +666,50 @@ export default function EvaluasiView({
               </h3>
               {radarData.length >= 3 ? (
                 <>
-                  <WeaknessRadar data={radarData} />
+                  <WeaknessRadar data={radarData} answeredByKey={answeredByCatSubtopic} />
                   <div className="space-y-1.5">
                     <div
                       className={`text-[11px] font-semibold uppercase tracking-wider ${c.muted}`}
                     >
-                      Tiga terlemah
+                      Semua sub-materi (terlemah → terkuat)
                     </div>
-                    {radarData.slice(0, 3).map((s) => (
-                      <div
-                        key={s.subtopic}
-                        className="flex items-center justify-between gap-2 text-xs"
-                      >
-                        <span className="truncate">
-                          {s.subtopic} <span className={c.muted}>({s.category})</span>
-                        </span>
-                        <span className="flex items-center gap-2 shrink-0">
-                          <span className="font-bold tabular-nums text-[#991B1B] dark:text-[#F87171]">
-                            {s.pct}%
-                          </span>
-                          <button
-                            onClick={() => jumpToDrillSubtopic(s.category, s.subtopic)}
-                            className={`min-h-9 px-3 py-1.5 rounded border text-xs font-semibold ${c.surfaceSub}`}
+                    <ul className="grid gap-x-5 gap-y-1 sm:grid-cols-2">
+                      {radarData.map((s, i) => {
+                        const unattempted =
+                          (answeredByCatSubtopic.get(`${s.category}:${s.subtopic}`) ?? 0) === 0;
+                        return (
+                          <li
+                            key={`${s.category}:${s.subtopic}`}
+                            className="flex items-center justify-between gap-2 text-xs"
                           >
-                            Latih
-                          </button>
-                        </span>
-                      </div>
-                    ))}
+                            <span className="truncate">
+                              {s.subtopic} <span className={c.muted}>({s.category})</span>
+                            </span>
+                            <span className="flex items-center gap-2 shrink-0">
+                              {unattempted ? (
+                                <span className={`italic ${c.muted}`}>belum dicoba</span>
+                              ) : (
+                                <span
+                                  className={`font-bold tabular-nums ${
+                                    i < 3 ? 'text-[#991B1B] dark:text-[#F87171]' : ''
+                                  }`}
+                                >
+                                  {s.pct}%
+                                </span>
+                              )}
+                              {i < 3 && (
+                                <button
+                                  onClick={() => jumpToDrillSubtopic(s.category, s.subtopic)}
+                                  className={`min-h-9 px-3 py-1.5 rounded border text-xs font-semibold ${c.surfaceSub}`}
+                                >
+                                  Latih
+                                </button>
+                              )}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
                   </div>
                 </>
               ) : (
@@ -577,7 +739,12 @@ export default function EvaluasiView({
                     <span>
                       Terakhir <strong>{trend.latest}</strong>
                     </span>
-                    <span>{trend.points.length} percobaan · proyeksi /550</span>
+                    <span>
+                      {trend.points.length} percobaan · proyeksi per kategori
+                      {trend.points.some((p) => p.isPartial)
+                        ? ' · sesi parsial (Mini/drill) tidak sebanding penuh dengan /550'
+                        : ' /550'}
+                    </span>
                   </div>
                 </>
               ) : (
@@ -614,18 +781,28 @@ export default function EvaluasiView({
                           <span className={`font-normal ${c.muted}`}>({s.category})</span>
                         </div>
                         <div className="flex items-center gap-2 shrink-0 tabular-nums">
-                          <span
-                            className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${
-                              s.pct < 60
-                                ? 'bg-[#991B1B]/10 text-[#991B1B] dark:text-[#F87171]'
-                                : s.pct < 80
-                                  ? 'bg-[#B45309]/10 text-[#B45309] dark:text-[#F59E0B]'
-                                  : 'bg-[#14533C]/10 text-[#14533C] dark:text-[#34D399]'
-                            }`}
-                          >
-                            {s.status}
-                          </span>
-                          <span className="font-bold">{s.pct}%</span>
+                          {(answeredBySubtopic.get(s.subtopic) ?? 0) === 0 ? (
+                            <span
+                              className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${c.surfaceSub} ${c.muted}`}
+                            >
+                              Belum dicoba
+                            </span>
+                          ) : (
+                            <>
+                              <span
+                                className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${
+                                  s.pct < 60
+                                    ? 'bg-[#991B1B]/10 text-[#991B1B] dark:text-[#F87171]'
+                                    : s.pct < 80
+                                      ? 'bg-[#B45309]/10 text-[#B45309] dark:text-[#F59E0B]'
+                                      : 'bg-[#14533C]/10 text-[#14533C] dark:text-[#34D399]'
+                                }`}
+                              >
+                                {s.status}
+                              </span>
+                              <span className="font-bold">{s.pct}%</span>
+                            </>
+                          )}
                         </div>
                       </div>
                       <div className="h-1.5 rounded-sm bg-black/10 dark:bg-white/10 overflow-hidden">
@@ -667,7 +844,11 @@ export default function EvaluasiView({
                             {s.subtopic} <span className={c.muted}>({s.category})</span>
                           </span>
                           <span className="flex items-center gap-3 shrink-0 tabular-nums">
-                            <span className="font-bold">{s.pct}%</span>
+                            {(answeredBySubtopic.get(s.subtopic) ?? 0) === 0 ? (
+                              <span className={`italic ${c.muted}`}>belum dicoba</span>
+                            ) : (
+                              <span className="font-bold">{s.pct}%</span>
+                            )}
                             <button
                               onClick={() => jumpToDrillSubtopic(s.category, s.subtopic)}
                               className={`min-h-9 px-3 py-1.5 rounded border text-xs font-semibold ${c.surfaceSub}`}
@@ -697,14 +878,29 @@ export default function EvaluasiView({
                   >
                     TKP Poin Hilang
                   </div>
-                  <div className="text-base font-bold tabular-nums text-[#B45309] dark:text-[#F59E0B]">
-                    −{diagnostics.tkpLostPoints} poin optimal
-                  </div>
-                  <p className={`mt-1 leading-relaxed ${c.muted}`}>
-                    {diagnostics.tkpSuboptimalCount > 0
-                      ? `${diagnostics.tkpSuboptimalCount} soal TKP mendapat skor 1–4. Setiap opsi 5 sangat menentukan lolos PG.`
-                      : 'Seluruh soal TKP mencapai skor optimal 5.'}
-                  </p>
+                  {diagnostics.catStats.TKP.total === 0 ? (
+                    <>
+                      <div className="text-base font-bold">Tidak ada soal TKP</div>
+                      <p className={`mt-1 leading-relaxed ${c.muted}`}>
+                        Sesi ini tidak memuat soal TKP, jadi tidak ada diagnosis TKP untuk sesi ini.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <div className="text-base font-bold tabular-nums text-[#B45309] dark:text-[#F59E0B]">
+                        −{diagnostics.tkpLostPoints} poin optimal
+                      </div>
+                      <p className={`mt-1 leading-relaxed ${c.muted}`}>
+                        {tkpSuboptimalAnswered > 0 && tkpBlankCount > 0
+                          ? `${tkpSuboptimalAnswered} soal TKP terjawab mendapat skor 1–4, dan ${tkpBlankCount} soal TKP kosong (0 poin). Setiap opsi 5 sangat menentukan lolos PG.`
+                          : tkpSuboptimalAnswered > 0
+                            ? `${tkpSuboptimalAnswered} soal TKP terjawab mendapat skor 1–4. Setiap opsi 5 sangat menentukan lolos PG.`
+                            : tkpBlankCount > 0
+                              ? `${tkpBlankCount} soal TKP kosong (0 poin) — bukan skor 1–4. Menjawab TKP selalu memberi minimal 1 poin.`
+                              : 'Seluruh soal TKP mencapai skor optimal 5.'}
+                      </p>
+                    </>
+                  )}
                 </div>
 
                 <div className="py-3.5 first:pt-0 last:pb-0">
@@ -766,7 +962,7 @@ export default function EvaluasiView({
                       <Gauge className="w-3 h-3" /> Kecepatan & Jenis Kesalahan
                     </div>
                     <div className="flex justify-between font-mono tabular-nums font-semibold">
-                      {(['TWK', 'TIU', 'TKP'] as const).map((cat) => (
+                      {presentCats.map((cat) => (
                         <span key={cat}>
                           {cat}: {speed.avgSecByCategory[cat]}d/soal
                         </span>
@@ -883,9 +1079,13 @@ export default function EvaluasiView({
           <div className="print-area" aria-hidden="true">
             <h1>Pembahasan — {activeAttempt.title}</h1>
             <div className="print-meta">
-              SKDPrep · {activeAttempt.date} · Formasi {formasiObj.label} · Skor mentah{' '}
-              {activeAttempt.totalScore}/{activeAttempt.totalMax} · Proyeksi {diagnostics.projTotal}
-              /550
+              SKDPrep · {formatAttemptDate(activeAttempt.date)} · Formasi {formasiObj.label} · Skor
+              mentah {activeAttempt.totalScore}/{activeAttempt.totalMax} ·{' '}
+              {isPartialProjection
+                ? `Proyeksi parsial (tanpa ${missingCats.join(', ')})`
+                : 'Proyeksi'}{' '}
+              {diagnostics.projTotal}/{projMax} · Benar/Sempurna {benarCount} · Salah/Kurang optimal{' '}
+              {salahCount} · Kosong {kosongCount}
             </div>
             {activeAttempt.details.map((d, i) => {
               const q = d.question;

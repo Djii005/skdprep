@@ -27,7 +27,7 @@ coverage
 .vercel
 .netlify
 .wrangler
-supabase/.temp
+supabase/
 
 # Editor & OS
 .vscode/*
@@ -46,8 +46,9 @@ desktop.ini
 *.local
 *.tmp
 *.bak
+*.zip
 
-# Markdown docs (keep README only)
+# Markdown & internal docs (keep README only)
+docs/
 *.md
 !README.md
-

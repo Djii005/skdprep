@@ -17,6 +17,10 @@ export interface ShareCardData {
   formasiLabel: string;
   passed: boolean;
   projTotal: number;
+  /** Maks proyeksi sesi ini (550 penuh; lebih kecil bila parsial). */
+  projMax?: number;
+  /** true bila sesi tidak memuat semua kategori (Mini TO/drill). */
+  isPartial?: boolean;
   categories: ShareCategory[];
   weakestTopic: string | null;
 }
@@ -157,9 +161,9 @@ export async function renderShareCardPng(data: ShareCardData): Promise<Blob> {
   const scoreW = ctx.measureText(score).width;
   ctx.fillStyle = C.muted;
   ctx.font = `500 64px ${SANS}`;
-  ctx.fillText('/ 550', PAD + scoreW + 18, 500);
+  ctx.fillText(`/ ${data.projMax ?? 550}`, PAD + scoreW + 18, 500);
   ctx.font = `600 20px ${SANS}`;
-  tracked(ctx, 'PROYEKSI SKALA SKD PENUH', PAD, 548, 3);
+  tracked(ctx, data.isPartial ? 'PROYEKSI PARSIAL — BUKAN SKALA SKD PENUH' : 'PROYEKSI SKALA SKD PENUH', PAD, 548, 3);
 
   rule(ctx, 592);
 
@@ -243,8 +247,12 @@ export async function downloadShareCard(data: ShareCardData): Promise<void> {
 export function buildShareText(data: ShareCardData): string {
   const lines = [
     `Hasil simulasi SKD saya di SKDPrep (${data.dateLabel})`,
-    `Proyeksi skor: ${data.projTotal}/550 — ${
-      data.passed ? 'lulus ambang batas ✅' : 'belum lulus ambang batas'
+    `Proyeksi skor: ${data.projTotal}/${data.projMax ?? 550}${
+      data.isPartial
+        ? ' (proyeksi parsial, bukan vonis SKD penuh)'
+        : data.passed
+          ? ' — lulus ambang batas ✅'
+          : ' — belum lulus ambang batas'
     } (Formasi ${data.formasiLabel})`,
     ...data.categories.map(
       (cat) =>

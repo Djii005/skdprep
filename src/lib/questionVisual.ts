@@ -1,5 +1,5 @@
 // Sistem visual generatif untuk banner ilustrasi tiap soal.
-// Setiap soal (330) mendapat gambar SVG sederhana: motif utama dari
+// Setiap soal (550) mendapat gambar SVG sederhana: motif utama dari
 // subtopiknya, diganti aksennya bila kata kunci di teks soal cocok,
 // dengan variasi komposisi/warna/latar yang di-seed dari id soal
 // supaya soal sesubtopik tidak terlihat identik. Tanpa aset eksternal.

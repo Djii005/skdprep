@@ -128,7 +128,8 @@ export async function renderCertificatePng(data: ShareCardData): Promise<Blob> {
   const score = String(data.projTotal);
   const scoreW = ctx.measureText(score).width;
   ctx.font = `500 56px ${SANS}`;
-  const suffixW = ctx.measureText(' / 550').width;
+  const suffix = ` / ${data.projMax ?? 550}`;
+  const suffixW = ctx.measureText(suffix).width;
   const startX = W / 2 - (scoreW + suffixW) / 2;
   ctx.textAlign = 'left';
   ctx.fillStyle = data.passed ? C.accent : C.below;
@@ -136,12 +137,14 @@ export async function renderCertificatePng(data: ShareCardData): Promise<Blob> {
   ctx.fillText(score, startX, 620);
   ctx.fillStyle = C.muted;
   ctx.font = `500 56px ${SANS}`;
-  ctx.fillText(' / 550', startX + scoreW, 620);
+  ctx.fillText(suffix, startX + scoreW, 620);
   ctx.textAlign = 'center';
   ctx.font = `600 22px ${SANS}`;
-  const projLabel = data.passed
-    ? 'PROYEKSI SKALA SKD PENUH — LULUS AMBANG BATAS'
-    : 'PROYEKSI SKALA SKD PENUH — BELUM LULUS AMBANG BATAS';
+  const projLabel = data.isPartial
+    ? 'PROYEKSI PARSIAL — BUKAN VONIS SKD PENUH'
+    : data.passed
+      ? 'PROYEKSI SKALA SKD PENUH — LULUS AMBANG BATAS'
+      : 'PROYEKSI SKALA SKD PENUH — BELUM LULUS AMBANG BATAS';
   const projW = ctx.measureText(projLabel).width + projLabel.length * 3;
   tracked(ctx, projLabel, W / 2 - projW / 2, 668, 3);
 

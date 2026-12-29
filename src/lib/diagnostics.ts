@@ -1,7 +1,7 @@
 // Diagnostik mendalam dari satu percobaan ujian: proyeksi skor ke skala
 // 110 soal, evaluasi passing grade per formasi, dan ranking kelemahan sub-materi.
-import { OFFICIAL_INFO } from '../data/official';
 import type { Attempt, Category, FormasiOption } from '../types';
+import { projectCategoryScores } from './projection';
 
 interface SubtopicStat {
   subtopic: string;
@@ -9,6 +9,8 @@ interface SubtopicStat {
   score: number;
   max: number;
   total: number;
+  /** Soal yang benar-benar dijawab (total - kosong); 0 = belum dicoba. */
+  answered: number;
   perfect: number;
 }
 
@@ -23,7 +25,13 @@ export function computeDiagnostics(attempt: Attempt, formasiObj: FormasiOption) 
 
   let tkpLostPoints = 0;
   let tkpSuboptimalCount = 0;
+  let tkpSuboptimalLostPoints = 0;
+  let tkpBlankCount = 0;
+  let tkpBlankLostPoints = 0;
   let blankCount = 0;
+  let correctCount = 0;
+  let wrongCount = 0;
+  let answeredCount = 0;
   let flaggedTotal = 0;
   let flaggedPerfect = 0;
   let confidentTotal = 0;
@@ -49,19 +57,32 @@ export function computeDiagnostics(attempt: Attempt, formasiObj: FormasiOption) 
         score: 0,
         max: 0,
         total: 0,
+        answered: 0,
         perfect: 0,
       };
     }
     subStats[q.subtopic].score += d.earned;
     subStats[q.subtopic].max += 5;
     subStats[q.subtopic].total += 1;
+    if (d.userAns !== undefined) subStats[q.subtopic].answered += 1;
     if (d.isPerfect) subStats[q.subtopic].perfect += 1;
 
     if (d.userAns === undefined) blankCount += 1;
+    else answeredCount += 1;
+    if (d.isPerfect) correctCount += 1;
+    // Terjawab tapi tidak sempurna: TWK/TIU salah, atau TKP bernilai 1-4.
+    else if (d.userAns !== undefined) wrongCount += 1;
 
     if (q.category === 'TKP' && d.earned < 5) {
       tkpLostPoints += 5 - d.earned;
-      tkpSuboptimalCount += 1;
+      if (d.userAns === undefined) {
+        // Kosong (0 poin) BUKAN "mendapat skor 1-4" — pisahkan hitungannya.
+        tkpBlankCount += 1;
+        tkpBlankLostPoints += 5 - d.earned;
+      } else {
+        tkpSuboptimalCount += 1;
+        tkpSuboptimalLostPoints += 5 - d.earned;
+      }
     }
 
     if (d.isFlagged) {
@@ -73,33 +94,30 @@ export function computeDiagnostics(attempt: Attempt, formasiObj: FormasiOption) 
     }
 
     const t = d.timeSpentSec || 0;
+    // Entri 0 detik = waktu tidak tercatat, bukan jawaban instan;
+    // jangan masukkan ke rata-rata (mengencerkan jadi "0d/soal").
     if (d.isPerfect) {
-      rightTimeSum += t;
-      rightTimeCount += 1;
+      if (t > 0) {
+        rightTimeSum += t;
+        rightTimeCount += 1;
+      }
     } else if (d.userAns !== undefined) {
-      wrongTimeSum += t;
-      wrongTimeCount += 1;
+      if (t > 0) {
+        wrongTimeSum += t;
+        wrongTimeCount += 1;
+      }
       if (t > 0 && t < 15) rushedWrong.push(q.subtopic);
       if (t > 90) stuckWrong.push(q.subtopic);
     }
   });
 
-  // Proyeksi ke skala 110 soal (550 poin)
-  const proj = {
-    TWK:
-      catStats.TWK.total > 0
-        ? Math.round((catStats.TWK.score / catStats.TWK.max) * OFFICIAL_INFO.maxPerCat.TWK)
-        : 0,
-    TIU:
-      catStats.TIU.total > 0
-        ? Math.round((catStats.TIU.score / catStats.TIU.max) * OFFICIAL_INFO.maxPerCat.TIU)
-        : 0,
-    TKP:
-      catStats.TKP.total > 0
-        ? Math.round((catStats.TKP.score / catStats.TKP.max) * OFFICIAL_INFO.maxPerCat.TKP)
-        : 0,
-  };
-  const projTotal = proj.TWK + proj.TIU + proj.TKP;
+  // Proyeksi bersama (lib/projection) — formula yang sama dengan tren,
+  // supaya header hasil dan grafik tren tidak pernah berbeda angka.
+  // Kategori absen (Mini TO tanpa TKP, drill satu subtes) membuat
+  // proyeksi parsial: projTotal sebanding dengan projectedMax, bukan 550.
+  const projection = projectCategoryScores(catStats);
+  const { proj, projTotal, projectedMax, presentCategories, missingCategories, isPartial } =
+    projection;
 
   // Evaluasi lulus per formasi
   const pg = formasiObj.pg;
@@ -113,7 +131,15 @@ export function computeDiagnostics(attempt: Attempt, formasiObj: FormasiOption) 
   const rankedSubtopics = Object.values(subStats)
     .map((s) => {
       const pct = Math.round((s.score / s.max) * 100);
-      const status = pct < 60 ? 'Kritis' : pct < 80 ? 'Perlu Latihan' : 'Kuat';
+      // Semua kosong bukan kelemahan terbukti — tandai belum dicoba.
+      const status =
+        s.answered === 0
+          ? 'Belum Dicoba'
+          : pct < 60
+            ? 'Kritis'
+            : pct < 80
+              ? 'Perlu Latihan'
+              : 'Kuat';
       return { ...s, pct, status };
     })
     .sort((a, b) => a.pct - b.pct);
@@ -122,6 +148,10 @@ export function computeDiagnostics(attempt: Attempt, formasiObj: FormasiOption) 
     catStats,
     proj,
     projTotal,
+    projectedMax,
+    presentCategories,
+    missingCategories,
+    isPartial,
     passTWK,
     passTIU,
     passTKP,
@@ -130,6 +160,12 @@ export function computeDiagnostics(attempt: Attempt, formasiObj: FormasiOption) 
     rankedSubtopics,
     tkpLostPoints,
     tkpSuboptimalCount,
+    tkpSuboptimalLostPoints,
+    tkpBlankCount,
+    tkpBlankLostPoints,
+    correctCount,
+    wrongCount,
+    answeredCount,
     blankCount,
     flaggedTotal,
     flaggedAcc: flaggedTotal > 0 ? Math.round((flaggedPerfect / flaggedTotal) * 100) : null,

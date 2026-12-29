@@ -242,17 +242,20 @@ export default function QuestionFigure({
     );
   }
 
-  // sequence | analogy: satu baris sel + pemisah
+  // sequence | analogy: satu baris sel + pemisah.
+  // Data analogy menyertakan sel ':'/'=' eksplisit; pemisah digambar
+  // renderer, jadi sel pemisah dibuang agar tidak jadi celah kosong.
+  const cells = spec.cells.filter((c) => c !== ':' && c !== '=');
   const sepW = spec.kind === 'analogy' ? 30 : 18;
-  const widths = spec.cells.map((c) => (typeof c === 'object' ? cellWidth(c) : 52));
-  const totalW = widths.reduce((a, b) => a + b, 0) + sepW * Math.max(0, spec.cells.length - 1);
+  const widths = cells.map((c) => (typeof c === 'object' ? cellWidth(c) : 52));
+  const totalW = widths.reduce((a, b) => a + b, 0) + sepW * Math.max(0, cells.length - 1);
   let cursor = 0;
   const nodes: ReactNode[] = [];
-  spec.cells.forEach((cell, i) => {
+  cells.forEach((cell, i) => {
     const w = widths[i];
     const x = cursor;
     cursor += w;
-    if (i < spec.cells.length - 1) {
+    if (i < cells.length - 1) {
       const sep = spec.kind === 'analogy' ? (i === 1 ? '=' : ':') : ',';
       nodes.push(
         <text

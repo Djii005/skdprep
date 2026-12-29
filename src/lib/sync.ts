@@ -185,20 +185,101 @@ export async function pullUserState(userId: string): Promise<UserState | null> {
 }
 
 // ------------------------------------------------- profil publik & papan
+export interface PublicProfile {
+  nickname: string | null;
+  isPublic: boolean;
+}
+
+/** Baca nickname + status opt-in milik sendiri (RLS: select baris sendiri). */
+export async function getPublicProfile(userId: string): Promise<PublicProfile | null> {
+  if (!supabase) return null;
+  try {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('nickname, is_public')
+      .eq('id', userId)
+      .maybeSingle();
+    if (error || !data) return null;
+    return {
+      nickname: typeof data.nickname === 'string' ? data.nickname : null,
+      isPublic: Boolean(data.is_public),
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function setPublicProfile(
   userId: string,
   nickname: string,
   isPublic: boolean,
 ): Promise<SyncResult> {
-  if (!supabase) return ok;
+  if (!supabase) return { error: 'Database belum terhubung.' };
+  // Nickname kosong disimpan sebagai null agar lolos constraint format
+  // (^[A-Za-z0-9_.-]{3,24}$) saat pengguna mematikan opt-in.
+  const cleanNickname = nickname.trim() ? nickname.trim() : null;
   try {
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('profiles')
-      .update({ nickname, is_public: isPublic })
-      .eq('id', userId);
-    return error ? { error: error.message } : ok;
+      .update({ nickname: cleanNickname, is_public: isPublic })
+      .eq('id', userId)
+      .select('id');
+    if (error) return { error: publicProfileError(error) };
+    if (!data || data.length === 0) {
+      // Baris profil belum ada (trigger signup tidak jalan) — buat sekarang.
+      const { error: insertError } = await supabase
+        .from('profiles')
+        .insert({ id: userId, nickname: cleanNickname, is_public: isPublic });
+      if (insertError) return { error: publicProfileError(insertError) };
+    }
+    return ok;
   } catch (e) {
     return fail(e);
+  }
+}
+
+function publicProfileError(error: { code?: string; message: string }): string {
+  if (error.code === '23505' || /nickname_unique|duplicate key/i.test(error.message)) {
+    return 'Nickname sudah dipakai pengguna lain. Pilih nickname lain.';
+  }
+  if (error.code === '23514' || /nickname_format/i.test(error.message)) {
+    return 'Nickname harus 3–24 karakter: huruf, angka, titik, strip, atau underscore.';
+  }
+  return error.message;
+}
+
+export type LeaderboardResult =
+  | { status: 'ok'; entries: LeaderboardEntry[] }
+  | { status: 'unconfigured' }
+  | { status: 'error' };
+
+/**
+ * Versi fetchLeaderboard yang membedakan "database belum terhubung" dari
+ * "gagal memuat" — keduanya sebelumnya sama-sama null sehingga UI
+ * menampilkan pesan yang salah saat jaringan/RPC bermasalah.
+ */
+export async function fetchLeaderboardResult(
+  mode: ExamMode | string,
+  limit = 50,
+): Promise<LeaderboardResult> {
+  if (!supabase) return { status: 'unconfigured' };
+  try {
+    const { data, error } = await supabase.rpc('leaderboard', {
+      p_mode: mode,
+      p_limit: limit,
+    });
+    if (error || !data) return { status: 'error' };
+    return {
+      status: 'ok',
+      entries: (data as Record<string, unknown>[]).map((r) => ({
+        nickname: String(r.nickname ?? 'Anonim'),
+        best_score: Number(r.best_score ?? 0),
+        attempts_count: Number(r.attempts_count ?? 0),
+        last_at: String(r.last_at ?? ''),
+      })),
+    };
+  } catch {
+    return { status: 'error' };
   }
 }
 
@@ -206,20 +287,6 @@ export async function fetchLeaderboard(
   mode: ExamMode | string,
   limit = 50,
 ): Promise<LeaderboardEntry[] | null> {
-  if (!supabase) return null;
-  try {
-    const { data, error } = await supabase.rpc('leaderboard', {
-      p_mode: mode,
-      p_limit: limit,
-    });
-    if (error || !data) return null;
-    return (data as Record<string, unknown>[]).map((r) => ({
-      nickname: String(r.nickname ?? 'Anonim'),
-      best_score: Number(r.best_score ?? 0),
-      attempts_count: Number(r.attempts_count ?? 0),
-      last_at: String(r.last_at ?? ''),
-    }));
-  } catch {
-    return null;
-  }
+  const result = await fetchLeaderboardResult(mode, limit);
+  return result.status === 'ok' ? result.entries : null;
 }

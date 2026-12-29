@@ -18,7 +18,7 @@ import {
 import { pullAttempts, pullBookmarks, pushAttempt, pushBookmarks } from './lib/sync';
 import { supabaseConfig } from './config/supabase';
 import { FORMASI_OPTIONS } from './data/official';
-import { PAKET1, PAKET2, PAKET3, QUESTION_BANK } from './data/questions';
+import { PAKET1, PAKET2, PAKET3, PAKET4, PAKET5, QUESTION_BANK } from './data/questions';
 import { computeDiagnostics } from './lib/diagnostics';
 import { STORAGE } from './lib/storage';
 import { loadWrongIds, recordWrong, removeWrong } from './lib/wrongbook';
@@ -81,6 +81,38 @@ function challengeQuestions(seed: string): Question[] {
     ).slice(0, 5),
   );
   return shuffle(picked, rng);
+}
+
+const EXAM_MODES: ExamMode[] = [
+  'full110',
+  'paket2',
+  'paket3',
+  'paket4',
+  'paket5',
+  'TWK',
+  'TIU',
+  'TKP',
+  'mini',
+  'acak',
+  'wrongbook',
+  'tantang',
+];
+
+/** Tebak mode dari judul untuk draft lama yang belum menyimpan mode. */
+function inferModeFromTitle(title: string): ExamMode | null {
+  if (title.includes('Paket 1')) return 'full110';
+  if (title.includes('Paket 2')) return 'paket2';
+  if (title.includes('Paket 3')) return 'paket3';
+  if (title.includes('Paket 4')) return 'paket4';
+  if (title.includes('Paket 5')) return 'paket5';
+  if (title.includes('Drill Fokus TWK')) return 'TWK';
+  if (title.includes('Drill Fokus TIU')) return 'TIU';
+  if (title.includes('Drill Fokus TKP')) return 'TKP';
+  if (title.includes('Mini TO')) return 'mini';
+  if (title.includes('Paket Acak')) return 'acak';
+  if (title.includes('Ulangi Soal Salah')) return 'wrongbook';
+  if (title.includes('Tantang Teman')) return 'tantang';
+  return null;
 }
 
 function clearStoredDraft() {
@@ -147,6 +179,10 @@ function loadStoredDraft(): ExamDraft | null {
     examTitle: typeof d.examTitle === 'string' ? d.examTitle : '',
     formasiId: typeof d.formasiId === 'string' ? d.formasiId : 'umum',
     savedAt: typeof d.savedAt === 'number' ? d.savedAt : Date.now(),
+    mode:
+      typeof d.mode === 'string' && EXAM_MODES.includes(d.mode as ExamMode)
+        ? (d.mode as ExamMode)
+        : undefined,
   };
 }
 
@@ -237,6 +273,15 @@ export default function App() {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   // Draft ujian tersimpan (autosave) untuk resume setelah tab tertutup/refresh
   const [draft, setDraft] = useState<ExamDraft | null>(() => loadStoredDraft());
+  // Konfirmasi sebelum timer mulai: soal sudah disiapkan, ujian baru jalan
+  // setelah pengguna menekan Mulai (draft lama tidak terhapus diam-diam).
+  const [pendingStart, setPendingStart] = useState<{
+    mode: ExamMode;
+    title: string;
+    questions: Question[];
+    minutes: number;
+  } | null>(null);
+  const [startNotice, setStartNotice] = useState<string | null>(null);
 
   // Per-question elapsed time tracking (ref agar tidak memicu re-render setiap detik)
   const qTimeRef = useRef<Record<string, number>>({});
@@ -398,15 +443,31 @@ export default function App() {
     [flushCurrentQuestionTime],
   );
 
-  const startExam = useCallback(
-    (mode: ExamMode) => {
+  // Siapkan soal + metadata mode tanpa memulai timer / menghapus draft.
+  const buildExam = useCallback(
+    (mode: ExamMode): { title: string; questions: Question[]; minutes: number } | null => {
       let qs: Question[] = [];
       let title = '';
       let minutes = 25;
 
-      if (mode === 'full110' || mode === 'paket2' || mode === 'paket3') {
+      if (
+        mode === 'full110' ||
+        mode === 'paket2' ||
+        mode === 'paket3' ||
+        mode === 'paket4' ||
+        mode === 'paket5'
+      ) {
         // Urutan resmi CAT: TWK -> TIU -> TKP, stabil di dalam kategori.
-        const paket = mode === 'full110' ? PAKET1 : mode === 'paket2' ? PAKET2 : PAKET3;
+        const paket =
+          mode === 'full110'
+            ? PAKET1
+            : mode === 'paket2'
+              ? PAKET2
+              : mode === 'paket3'
+                ? PAKET3
+                : mode === 'paket4'
+                  ? PAKET4
+                  : PAKET5;
         qs = (['TWK', 'TIU', 'TKP'] as const).flatMap((cat) =>
           paket.filter((q) => q.category === cat),
         );
@@ -415,7 +476,11 @@ export default function App() {
             ? 'Simulasi Penuh Paket 1'
             : mode === 'paket2'
               ? 'Simulasi Penuh Paket 2'
-              : 'Simulasi Penuh Paket 3';
+              : mode === 'paket3'
+                ? 'Simulasi Penuh Paket 3'
+                : mode === 'paket4'
+                  ? 'Simulasi Penuh Paket 4'
+                  : 'Simulasi Penuh Paket 5';
         minutes = formasiObj.id === 'disabilitas' ? 130 : 100;
       } else if (mode === 'TWK') {
         qs = shuffle(QUESTION_BANK.filter((q) => q.category === 'TWK')).slice(0, 30);
@@ -442,7 +507,7 @@ export default function App() {
         qs = loadWrongIds()
           .map((id) => byId.get(id))
           .filter((q): q is Question => q !== undefined);
-        if (qs.length === 0) return;
+        if (qs.length === 0) return null;
         title = 'Ulangi Soal Salah';
         minutes = Math.max(5, qs.length);
       } else if (mode === 'tantang') {
@@ -451,24 +516,52 @@ export default function App() {
         title = 'Tantang Teman 15 Soal';
         minutes = 15;
       }
-
-      clearStoredDraft();
-      setDraft(null);
-      examActiveRef.current = true;
-      qTimeRef.current = {};
-      qEnterTimestampRef.current = Date.now();
-      setExamTitle(title);
-      setExamMode(mode);
-      setExamQuestions(qs);
-      setCurrentIdx(0);
-      setAnswers({});
-      setFlagged({});
-      setTimeLeft(minutes * 60);
-      setShowConfirmModal(false);
-      setTab('cat-exam');
+      if (qs.length === 0) return null;
+      return { title, questions: qs, minutes };
     },
     [formasiObj.id, challengeSeed],
   );
+
+  // Semua tombol mulai (Ringkasan, Simulasi CAT, Evaluasi) lewat sini:
+  // tampilkan konfirmasi dulu, timer belum berjalan, draft lama utuh.
+  const startExam = useCallback(
+    (mode: ExamMode) => {
+      const built = buildExam(mode);
+      if (!built) {
+        setStartNotice(
+          mode === 'wrongbook'
+            ? 'Belum ada soal salah tercatat. Selesaikan satu sesi dulu — soal yang dijawab tidak sempurna akan masuk daftar ini.'
+            : 'Soal untuk mode ini belum tersedia.',
+        );
+        return;
+      }
+      setStartNotice(null);
+      setPendingStart({ mode, ...built });
+    },
+    [buildExam],
+  );
+
+  const confirmStartExam = useCallback(() => {
+    if (!pendingStart) return;
+    const { mode, title, questions: qs, minutes } = pendingStart;
+    // Penghapusan draft lama hanya terjadi di sini, setelah konfirmasi
+    // eksplisit di modal (termasuk peringatan bila ada sesi belum selesai).
+    clearStoredDraft();
+    setDraft(null);
+    setPendingStart(null);
+    examActiveRef.current = true;
+    qTimeRef.current = {};
+    qEnterTimestampRef.current = Date.now();
+    setExamTitle(title);
+    setExamMode(mode);
+    setExamQuestions(qs);
+    setCurrentIdx(0);
+    setAnswers({});
+    setFlagged({});
+    setTimeLeft(minutes * 60);
+    setShowConfirmModal(false);
+    setTab('cat-exam');
+  }, [pendingStart]);
 
   const submitExam = useCallback(() => {
     if (examQuestions.length === 0) return;
@@ -564,6 +657,7 @@ export default function App() {
     timeLeft,
     examTitle,
     formasiId,
+    examMode,
   });
   draftStateRef.current = {
     examQuestions,
@@ -573,6 +667,7 @@ export default function App() {
     timeLeft,
     examTitle,
     formasiId,
+    examMode,
   };
 
   const saveDraft = useCallback(() => {
@@ -588,6 +683,7 @@ export default function App() {
       examTitle: s.examTitle,
       formasiId: s.formasiId,
       savedAt: Date.now(),
+      mode: s.examMode,
     };
     try {
       localStorage.setItem(STORAGE.examDraft, JSON.stringify(next));
@@ -626,6 +722,9 @@ export default function App() {
     qTimeRef.current = {};
     qEnterTimestampRef.current = Date.now();
     setExamTitle(draft.examTitle);
+    const restoredMode = draft.mode ?? inferModeFromTitle(draft.examTitle);
+    if (restoredMode) setExamMode(restoredMode);
+    setPendingStart(null);
     setExamQuestions(qs);
     setAnswers(draft.answers);
     setFlagged(draft.flagged);
@@ -640,6 +739,24 @@ export default function App() {
     clearStoredDraft();
     setDraft(null);
   }, []);
+
+  // Keluar dari ujian: simpan draft agar bisa dilanjutkan, atau buang sesi.
+  // Timer & autosave berhenti karena keduanya hanya aktif di tab cat-exam.
+  const exitExam = useCallback(
+    (save: boolean) => {
+      flushCurrentQuestionTime();
+      if (save) {
+        saveDraft();
+      } else {
+        clearStoredDraft();
+        setDraft(null);
+      }
+      examActiveRef.current = false;
+      setShowConfirmModal(false);
+      setTab('cat-setup');
+    },
+    [flushCurrentQuestionTime, saveDraft],
+  );
 
   // Countdown Timer
   useEffect(() => {
@@ -677,6 +794,19 @@ export default function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [tab, showConfirmModal, examQuestions, currentIdx, navigateExamQuestion]);
+
+  // Escape menutup modal konfirmasi mulai / pemberitahuan.
+  useEffect(() => {
+    if (!pendingStart && !startNotice) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPendingStart(null);
+        setStartNotice(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [pendingStart, startNotice]);
 
   // 1-Click Remediation jump from Evaluasi -> Bank Soal
   const jumpToDrillSubtopic = (category: string, subtopic: string) => {
@@ -739,6 +869,16 @@ export default function App() {
   const isSupabaseSynced = Boolean(user && user.mode === 'supabase');
   const syncLabel = isSupabaseSynced ? 'Tersinkron ke Supabase' : 'Tersimpan di Lokal';
   const currentQ = examQuestions[currentIdx];
+  const pendingComposition = pendingStart
+    ? (['TWK', 'TIU', 'TKP'] as const)
+        .map((cat) => ({
+          cat,
+          count: pendingStart.questions.filter((q) => q.category === cat).length,
+        }))
+        .filter((x) => x.count > 0)
+    : [];
+  const draftMode = draft ? (draft.mode ?? inferModeFromTitle(draft.examTitle)) : null;
+  const draftIsSameMode = Boolean(pendingStart && draft && draftMode === pendingStart.mode);
   const totalAlloc = alloc.TWK + alloc.TIU + alloc.TKP + alloc.Review;
 
   const openAuth = () => {
@@ -810,7 +950,7 @@ export default function App() {
           )}
           {tab === 'cat-setup' && (
             <div className="mt-6">
-              <Leaderboard c={c} darkMode={darkMode} />
+              <Leaderboard c={c} darkMode={darkMode} user={user} onLogin={openAuth} />
             </div>
           )}
           {tab === 'cat-exam' && currentQ && (
@@ -830,6 +970,7 @@ export default function App() {
               setShowConfirmModal={setShowConfirmModal}
               navigateExamQuestion={navigateExamQuestion}
               submitExam={submitExam}
+              onExitExam={exitExam}
             />
           )}
           {tab === 'bank-soal' && (
@@ -891,6 +1032,87 @@ export default function App() {
           {tab === 'tentang' && <TentangView c={c} darkMode={darkMode} />}
         </div>
       </main>
+
+      {pendingStart && (
+        <div
+          className="backdrop-enter fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4"
+          onClick={() => setPendingStart(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Mulai ${pendingStart.title}`}
+            className={`modal-enter max-w-sm w-full border rounded-lg p-5 space-y-4 ${c.surface}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="font-bold text-base">{pendingStart.title}</div>
+            <div className={`text-sm leading-relaxed space-y-1.5 ${c.muted}`}>
+              <p className="tabular-nums">
+                {pendingStart.questions.length} soal · {pendingStart.minutes} menit
+                {pendingComposition.length > 0 &&
+                  ` · ${pendingComposition.map((x) => `${x.count} ${x.cat}`).join(' · ')}`}
+              </p>
+              <p>
+                Seperti CAT asli: benar/salah, jumlah benar, dan skor baru muncul setelah kamu
+                mengumpulkan jawaban. Timer mulai setelah menekan Mulai.
+              </p>
+            </div>
+            {draft && (
+              <div className="rounded-md border border-[#B45309]/50 bg-[#B45309]/10 px-3.5 py-3 text-sm leading-relaxed text-[#92400E] dark:text-[#F59E0B]">
+                Ada sesi belum selesai: <strong>{draft.examTitle}</strong> (
+                {Object.keys(draft.answers).length}/{draft.questionIds.length} terjawab).
+                {draftIsSameMode
+                  ? ' Kamu bisa melanjutkannya, atau mulai baru dan menghapus sesi itu.'
+                  : ' Memulai sesi baru akan menghapus sesi tersebut.'}
+              </div>
+            )}
+            <div className="flex flex-wrap justify-end gap-2">
+              <button
+                onClick={() => setPendingStart(null)}
+                className={`min-h-11 px-4 rounded-md border text-sm font-semibold ${c.surfaceSub}`}
+              >
+                Batal
+              </button>
+              {draft && draftIsSameMode && (
+                <button
+                  onClick={resumeDraft}
+                  className={`min-h-11 px-4 rounded-md border text-sm font-semibold ${c.surfaceSub}`}
+                >
+                  Lanjutkan Sesi Lama
+                </button>
+              )}
+              <button
+                onClick={confirmStartExam}
+                className={`min-h-11 px-4 rounded-md text-sm font-semibold ${c.primaryBtn}`}
+              >
+                {draft ? 'Mulai Baru & Hapus Sesi Lama' : 'Mulai'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {startNotice && (
+        <div className="backdrop-enter fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-label="Sesi belum bisa dimulai"
+            className={`modal-enter max-w-sm w-full border rounded-lg p-5 space-y-4 ${c.surface}`}
+          >
+            <div className="font-bold text-base">Belum bisa dimulai</div>
+            <p className={`text-sm leading-relaxed ${c.muted}`}>{startNotice}</p>
+            <div className="flex justify-end">
+              <button
+                onClick={() => setStartNotice(null)}
+                className={`min-h-11 px-4 rounded-md text-sm font-semibold ${c.primaryBtn}`}
+              >
+                Mengerti
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {authModalOpen && (
         <AuthModal

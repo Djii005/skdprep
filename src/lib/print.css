@@ -68,6 +68,8 @@
   }
 
   .print-area ol {
+    /* Tailwind preflight menghapus penomoran; pulihkan huruf opsi A-E. */
+    list-style: upper-alpha;
     margin: 0 0 2mm 6mm;
     padding: 0;
   }
